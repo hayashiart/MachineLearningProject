@@ -1,0 +1,58 @@
+{
+  "checkpoint": "../runs/fulllab_mobilenetv3_mps/best.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "full PlantVillage (100%)",
+  "recipe": "baseline",
+  "selection": "last epoch",
+  "wise_alpha": null,
+  "tta": true,
+  "field_skipped_unreadable": 0,
+  "field_images": 2572,
+  "field_classes": 28,
+  "top1_accuracy": 0.2578,
+  "top1_correct": 663,
+  "top1_ci95_wilson": [
+    0.2412,
+    0.275
+  ],
+  "top3_accuracy": 0.4456,
+  "top5_accuracy": 0.5404,
+  "macro_f1_field_classes": 0.2253,
+  "weighted_f1_field_classes": 0.2509,
+  "restricted_28way_accuracy": 0.2893,
+  "crop_accuracy": 0.4724,
+  "healthy_vs_diseased_accuracy": 0.79,
+  "plantdoc_official_test_top1": 0.3432,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.486,
+  "mean_conf_wrong": 0.3117,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.1668,
+  "accuracy_at_threshold": 0.5408,
+  "wrong_but_confident": 197,
+  "most_predicted_classes": [
+    [
+      "Tomato___Late_blight",
+      390
+    ],
+    [
+      "Strawberry___Leaf_scorch",
+      313
+    ],
+    [
+      "Pepper,_bell___healthy",
+      306
+    ],
+    [
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      199
+    ],
+    [
+      "Squash___Powdery_mildew",
+      162
+    ]
+  ],
+  "lab_val_acc_at_save": null,
+  "synth_val_acc_at_save": null
+}

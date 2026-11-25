@@ -1,0 +1,4 @@
+{
+  "checkpoint": "../runs/lab_mobilenetv3_mps/best.pt",
+  "synth_val_acc": 0.5933
+}

@@ -1,0 +1,58 @@
+{
+  "checkpoint": "../runs/lab_field_28/wise.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "PlantVillage train split (70%)",
+  "recipe": "field",
+  "selection": "synthetic-field val acc + WiSE-FT alpha on synthetic-field val",
+  "wise_alpha": 0.9,
+  "tta": false,
+  "field_skipped_unreadable": 0,
+  "field_images": 2572,
+  "field_classes": 28,
+  "top1_accuracy": 0.2691,
+  "top1_correct": 692,
+  "top1_ci95_wilson": [
+    0.2523,
+    0.2865
+  ],
+  "top3_accuracy": 0.4619,
+  "top5_accuracy": 0.5696,
+  "macro_f1_field_classes": 0.2501,
+  "weighted_f1_field_classes": 0.2695,
+  "restricted_28way_accuracy": 0.3048,
+  "crop_accuracy": 0.5334,
+  "healthy_vs_diseased_accuracy": 0.7869,
+  "plantdoc_official_test_top1": 0.3475,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.5212,
+  "mean_conf_wrong": 0.3974,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.2333,
+  "accuracy_at_threshold": 0.44,
+  "wrong_but_confident": 336,
+  "most_predicted_classes": [
+    [
+      "Tomato___Late_blight",
+      359
+    ],
+    [
+      "Strawberry___Leaf_scorch",
+      319
+    ],
+    [
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      244
+    ],
+    [
+      "Tomato___Early_blight",
+      231
+    ],
+    [
+      "Grape___Black_rot",
+      182
+    ]
+  ],
+  "lab_val_acc_at_save": 0.9951,
+  "synth_val_acc_at_save": 0.745
+}

@@ -1,0 +1,61 @@
+{
+  "field_subset": "test",
+  "field_train": "only",
+  "field_val_acc_at_save": 0.7300275564193726,
+  "checkpoint": "../runs/pdonly_28/best.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "PlantDoc train split (1958 imgs x4/epoch)",
+  "recipe": "field",
+  "selection": "PlantDoc val acc",
+  "wise_alpha": null,
+  "tta": true,
+  "field_skipped_unreadable": 0,
+  "field_images": 236,
+  "field_classes": 27,
+  "top1_accuracy": 0.7034,
+  "top1_correct": 166,
+  "top1_ci95_wilson": [
+    0.6422,
+    0.758
+  ],
+  "top3_accuracy": 0.9153,
+  "top5_accuracy": 0.9576,
+  "macro_f1_field_classes": 0.6946,
+  "weighted_f1_field_classes": 0.7046,
+  "restricted_28way_accuracy": 0.7034,
+  "crop_accuracy": 0.8686,
+  "healthy_vs_diseased_accuracy": 0.9619,
+  "plantdoc_official_test_top1": 0.7034,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.5986,
+  "mean_conf_wrong": 0.4251,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.4364,
+  "accuracy_at_threshold": 0.8447,
+  "wrong_but_confident": 16,
+  "most_predicted_classes": [
+    [
+      "Tomato___Septoria_leaf_spot",
+      19
+    ],
+    [
+      "Apple___healthy",
+      13
+    ],
+    [
+      "Grape___healthy",
+      12
+    ],
+    [
+      "Apple___Cedar_apple_rust",
+      11
+    ],
+    [
+      "Tomato___Leaf_Mold",
+      11
+    ]
+  ],
+  "lab_val_acc_at_save": 0.23582126200199127,
+  "synth_val_acc_at_save": 0.24306407570838928
+}

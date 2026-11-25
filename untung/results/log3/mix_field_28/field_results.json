@@ -1,0 +1,61 @@
+{
+  "field_subset": "test",
+  "field_train": "mix",
+  "field_val_acc_at_save": 0.7382920384407043,
+  "checkpoint": "../runs/mix_field_28/best.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "PlantVillage train split (70%) + PlantDoc train split (1958 imgs x4/epoch)",
+  "recipe": "field",
+  "selection": "PlantDoc val acc",
+  "wise_alpha": null,
+  "tta": false,
+  "field_skipped_unreadable": 0,
+  "field_images": 236,
+  "field_classes": 27,
+  "top1_accuracy": 0.661,
+  "top1_correct": 156,
+  "top1_ci95_wilson": [
+    0.5985,
+    0.7184
+  ],
+  "top3_accuracy": 0.8898,
+  "top5_accuracy": 0.9364,
+  "macro_f1_field_classes": 0.6547,
+  "weighted_f1_field_classes": 0.6657,
+  "restricted_28way_accuracy": 0.661,
+  "crop_accuracy": 0.839,
+  "healthy_vs_diseased_accuracy": 0.9492,
+  "plantdoc_official_test_top1": 0.661,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.6878,
+  "mean_conf_wrong": 0.424,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.5381,
+  "accuracy_at_threshold": 0.8898,
+  "wrong_but_confident": 14,
+  "most_predicted_classes": [
+    [
+      "Tomato___Septoria_leaf_spot",
+      15
+    ],
+    [
+      "Potato___Early_blight",
+      14
+    ],
+    [
+      "Apple___healthy",
+      13
+    ],
+    [
+      "Grape___healthy",
+      13
+    ],
+    [
+      "Tomato___Late_blight",
+      12
+    ]
+  ],
+  "lab_val_acc_at_save": 0.9918978810310364,
+  "synth_val_acc_at_save": 0.7856616973876953
+}

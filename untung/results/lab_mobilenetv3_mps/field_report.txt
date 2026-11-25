@@ -1,8 +1,12 @@
 checkpoint: ../runs/lab_mobilenetv3_mps/best.pt
 model: mobilenet_v3_large
 train_data: lab train split (70%)
-field_images: 2572
+recipe: baseline
+selection: None
+wise_alpha: None
+tta: False
 field_skipped_unreadable: 0
+field_images: 2572
 field_classes: 28
 top1_accuracy: 0.2504
 top1_correct: 644
@@ -10,6 +14,7 @@ top1_ci95_wilson: [0.234, 0.2675]
 top3_accuracy: 0.4471
 top5_accuracy: 0.5494
 macro_f1_field_classes: 0.2225
+weighted_f1_field_classes: 0.2538
 restricted_28way_accuracy: 0.2827
 crop_accuracy: 0.4806
 healthy_vs_diseased_accuracy: 0.7745
@@ -24,6 +29,7 @@ accuracy_at_threshold: 0.5288
 wrong_but_confident: 172
 most_predicted_classes: [('Tomato___Late_blight', 534), ('Strawberry___Leaf_scorch', 421), ('Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot', 191), ('Tomato___Early_blight', 156), ('Squash___Powdery_mildew', 147)]
 lab_val_acc_at_save: 0.9974220395088196
+synth_val_acc_at_save: None
 
                                                     precision    recall  f1-score   support
 

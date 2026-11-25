@@ -5,11 +5,23 @@ Model : MobileNetV3-Large, transfer learning on PlantVillage (38 classes)
 Device: Apple GPU through the MPS backend (cuda -> mps -> cpu fallback)
 """
 
+import ctypes
 import os
+import sys
 from pathlib import Path
 
 # Must be set before torch is imported anywhere in the pipeline.
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+
+# macOS gives background processes a low QoS class and the GPU scheduler then
+# deprioritises their Metal queues (COMPARISON.md gotcha #1). train.py always
+# fixed this; doing it here covers every script (evaluate*, wise_ft, ...):
+# a background field evaluation took ~40 min instead of ~1 min without it.
+if sys.platform == "darwin":
+    try:
+        ctypes.CDLL("libc.dylib").pthread_set_qos_class_self_np(0x21, 0)  # USER_INTERACTIVE
+    except OSError:
+        pass
 
 # ---------------------------------------------------------------- paths
 ML_DIR = Path(__file__).resolve().parent          # untung/ml
@@ -22,6 +34,18 @@ SPLITS_DIR = ML_DIR / "splits"                    # committed so all members sha
 FIELD_ROOT = REPO_ROOT / "data" / "raw" / "PlantDoc-Dataset"
 FIELD_MAPPING = ML_DIR / "field_mapping.json"
 RUNS_DIR = UNTUNG_DIR / "runs"                    # gitignored: checkpoints, curves, reports
+RESULTS_DIR = UNTUNG_DIR / "results"
+
+# Synthetic-field pipeline (action plan, intervention B). All derived from
+# lab data + generic scene/texture photos; no plant-disease imagery.
+SEGMENTED_ROOT = REPO_ROOT / "data" / "raw" / "PlantVillage-Dataset" / "raw" / "segmented"
+DERIVED_DIR = REPO_ROOT / "data" / "derived"
+MASKS_DIR = DERIVED_DIR / "masks"                 # one L-mode PNG per lab image
+SYNTH_VAL_DIR = DERIVED_DIR / "val_synth"         # fixed lab-val leaves on held-out backgrounds
+BACKGROUNDS_DIR = REPO_ROOT / "data" / "backgrounds"
+BG_LISTS = {"train": DERIVED_DIR / "bg_train.txt",  # disjoint pools so the
+            "val": DERIVED_DIR / "bg_val.txt"}      # synthetic val is honest
+BG_VAL_FRAC = 0.10
 
 # ---------------------------------------------------------------- reproducibility
 SEED = 42
@@ -35,7 +59,8 @@ TRAIN_FRAC = 0.70
 VAL_FRAC = 0.15
 TEST_FRAC = 0.15
 
-NUM_WORKERS = 4
+NUM_WORKERS = 4          # eval loaders
+TRAIN_WORKERS = 10       # heavy CPU augmentation/compositing needs more (15-core M5 Pro)
 
 # ---------------------------------------------------------------- training
 MODEL_NAME = "mobilenet_v3_large"

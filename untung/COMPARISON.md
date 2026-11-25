@@ -67,6 +67,9 @@ data does not close the domain gap.
    ```python
    ctypes.CDLL("libc.dylib").pthread_set_qos_class_self_np(0x21, 0)  # USER_INTERACTIVE
    ```
+   This applies to **evaluation scripts too**: a background PlantDoc evaluation
+   took ~40 min instead of <1 min until the fix moved into `config.py`
+   (imported by every script).
 2. **Don't call `.item()` every batch.** Each call is a full MPS
    commit-and-wait (GPU pipeline flush). Accumulate metrics on-device and sync
    once per epoch (done in `train.py:run_epoch`).

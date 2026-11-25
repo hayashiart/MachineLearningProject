@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=1.5em
+
+\lstdefinestyle{cmd}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray!50},
+  backgroundcolor=\color{gray!5},
+}
+
+\graphicspath{{./}{../results/}{../results/figures/}{../results/lab_synth_28/}}
+
+\title{\textbf{LeafScan --- Experiment Log 2}\\[4pt]
+\large Narrowing the lab $\rightarrow$ field gap for MobileNetV3-Large:
+field augmentation, synthetic backgrounds, weight-space ensembling and
+two-stage inference}
+\author{Untung Tanujaya \quad (Member A: Data and Training)}
+\date{November 23, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Experiment Log 1 showed that MobileNetV3-Large trained on lab images
+(PlantVillage) reaches only 25.04\% top-1 on field photos (PlantDoc,
+$n=2{,}572$). Following \texttt{action\_plan.md}, still training on lab
+data only and with the same model, we test field-style augmentation with
+MixUp/CutMix (V1), \textbf{synthetic field images} made by compositing
+masked lab leaves onto 12{,}940 scene/texture photos (V3), WiSE-FT +
+flip TTA at inference, and a two-stage leaf-crop pipeline (V4). Model
+selection uses a synthetic-field validation set built from lab-validation
+leaves on held-out backgrounds, so PlantDoc stays test-only; the final
+pipeline was fixed before any new field result was seen. The final
+pipeline (V3 + WiSE-FT + TTA) reaches \textbf{37.09\%} field top-1 (95\% CI
+35.25--38.98), \textbf{+12.05 pp} over the baseline (paired bootstrap CI
++10.2 to +13.9; exact McNemar $p<10^{-4}$), with top-5 69.3\% (was 54.9\%),
+macro F1 0.341 (was 0.223) and 41.5\% on the PlantDoc test split (was
+31.8\%). Almost all of the gain comes from the synthetic backgrounds:
+augmentation + MixUp/CutMix alone gives +1.3 pp (n.s.), adding backgrounds
+another +9.95 pp ($p<10^{-4}$); WiSE-FT selects $\alpha=1$ (no effect),
+TTA adds +0.8 pp (n.s.\ after Holm), and leaf cropping does not help
+($-0.7$ pp, n.s.). Latency is unchanged (single MobileNetV3-Large,
+5.2\,ms per image; 6.0\,ms with TTA).
+\end{abstract}
+
+\section{Goal and constraints}
+
+Experiment Log 1 established the yardstick: MobileNetV3-Large trained on
+PlantVillage (lab) reaches only \textbf{25.04\%} top-1 on PlantDoc (field,
+2{,}572 images), and 43\% more lab data does not help (McNemar $p=0.54$).
+This log executes \texttt{action\_plan.md}: attack the domain shift itself,
+under the plan's fixed constraints.
+
+\begin{itemize}[nosep]
+  \item \textbf{PlantVillage} = training data only; \textbf{PlantDoc} = test
+  data only. PlantDoc is never used for training, checkpoint selection,
+  hyper-parameter or threshold choice.
+  \item Model fixed: \textbf{MobileNetV3-Large} (ImageNet-1K V2 weights,
+  4.25\,M parameters). Device: Apple GPU via MPS.
+  \item Identical field protocol: same 2{,}572 images, same 28-class mapping
+  (\texttt{ml/field\_mapping.json}), same metrics as Log 1.
+\end{itemize}
+
+\section{Interventions}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{ID} & \textbf{Where} & \textbf{What} \\
+\midrule
+A1 & training data & Field-style augmentation: \texttt{RandomResizedCrop} scale 0.4--1.0, rotation $\pm45^\circ$, shear 20, translate 0.1, perspective 0.3 ($p$=0.5), colour jitter 0.5/0.5/0.4/0.1, grayscale ($p$=0.05), Gaussian blur $k$=5, $\sigma\in[0.1,2]$ ($p$=0.5), sharpness ($p$=0.2), random erasing ($p$=0.3, 2--20\%). \\
+A2 & training loop & MixUp ($\alpha$=0.2) on even batches, CutMix ($\alpha$=0.5) on odd batches, done on the GPU. \\
+B & training data & \textbf{Synthetic field images}: with probability 0.5 the lab leaf is cut out with its mask and composited onto a natural background (online, new background/pose/scale every epoch). \\
+E & inference only & \textbf{WiSE-FT} weight-space ensembling of the linear-probe and fine-tuned weights + horizontal-flip test-time augmentation. Same architecture and size. \\
+D & inference only & \textbf{Two-stage}: a lab-trained leaf segmenter crops the leaf region, the classifier scores the crop. \\
+\bottomrule
+\end{tabularx}
+\caption{Interventions. A1, A2, B, D are from the action plan; E is an
+addition (zero training cost).}
+\end{table}
+
+\paragraph{B: synthetic field data from lab data only}
+PlantVillage ships a \texttt{segmented} copy of every image (leaf on black).
+A binary mask is derived once (threshold, morphological opening, hole
+filling so that dark lesions stay inside the leaf, removal of specks):
+54{,}301 of 54{,}305 lab images get a mask; 52{,}534 (96.7\%) are usable for
+compositing (the rest are close-ups where the leaf fills $>$85\% of the
+frame, e.g.\ corn, and are used unchanged). Some Corn Common rust files lack
+the UUID prefix of their segmented twin and are matched by name suffix.
+Backgrounds are 12{,}940 photos that contain \emph{no plant-disease
+imagery}: 7{,}300 scene photos from Places365-val (all 365 categories) and
+5{,}640 texture photos from DTD (47 categories), downscaled to 320\,px.
+They are split once into a \emph{training pool} (11{,}646) and a disjoint
+\emph{validation pool} (1{,}294). A composite places the colour leaf (soft
+0.8\,px edge, random rotation 0--360$^\circ$, scale 0.45--1.0 of the frame,
+centre in the middle 40\%) on a random background crop with independent
+brightness/contrast; 10\% of backgrounds are flat colours (half near-white,
+as in stock photos); 30\% of composites get 1--2 additional same-class
+leaves behind the labelled one (whole-plant shots). A1 is then applied on
+top. Figure~\ref{fig:synth} shows training composites.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{synthetic_examples.jpg}
+\caption{Synthetic field training images (B): PlantVillage leaves on
+Places365 / DTD backgrounds. Labels are the original PlantVillage labels.}
+\label{fig:synth}
+\end{figure}
+
+\paragraph{E: WiSE-FT and TTA}
+Fine-tuning on a narrow domain distorts pretrained features; interpolating
+the fine-tuned weights back towards the pretrained ones recovers
+out-of-distribution robustness (Wortsman et al., CVPR 2022). Here
+$\theta(\alpha) = (1-\alpha)\,\theta_{\mathrm{LP}} + \alpha\,\theta_{\mathrm{FT}}$,
+where $\theta_{\mathrm{LP}}$ is the end of stage 1 (ImageNet backbone
+untouched, head trained) and $\theta_{\mathrm{FT}}$ the selected fine-tuned
+checkpoint; $\alpha\in\{0,0.1,\dots,1\}$ is chosen on the synthetic
+validation set (Section~\ref{sec:selection}). TTA averages the softmax of
+the image and its mirror; it is fixed a priori, not tuned.
+
+\paragraph{D: two-stage inference}
+The plan offers SAM or ``a small U-Net with a MobileNetV3 encoder on
+PlantVillage pseudo-masks''. We take the second, lighter route (no extra
+package, no 375\,MB SAM checkpoint): torchvision LR-ASPP with a
+MobileNetV3-Large backbone, trained for 6 epochs on synthetic composites
+from the lab training split with the pasted-leaf masks as targets. At test
+time the crop is the bounding box of the largest predicted leaf component
+plus a 10\% margin (full image if it covers $<$3\%); the background inside
+the crop is kept, because the classifier was trained on leaves
+\emph{with} backgrounds. All three rules are fixed up front.
+
+\section{Model selection without touching the field set}
+\label{sec:selection}
+
+Lab validation accuracy saturates ($\approx$99.7\% for the baseline) and
+cannot rank checkpoints for field use. We therefore build a fixed
+\textbf{synthetic-field validation set} once: all 8{,}146 lab
+\emph{validation} leaves composited (deterministic seed per image) onto the
+\emph{held-out} background pool; 7{,}872 composited, 274 without usable
+mask kept as lab images. It contains no PlantDoc image and no training leaf
+or training background. It selects (i) the best epoch of each run and
+(ii) the WiSE-FT $\alpha$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{synthetic_val_examples.jpg}
+\caption{Synthetic-field validation images: lab-val leaves on held-out
+backgrounds (fixed set, model selection only).}
+\end{figure}
+
+\paragraph{The final model is fixed a priori}
+Several variants are evaluated as an ablation, so picking the one with the
+best field score would be selection on the test set. The reported final
+model was therefore fixed \emph{before} any field result of the new runs
+existed: the most complete pipeline of the plan that keeps the model a
+single MobileNetV3-Large, \textbf{V3 + WiSE-FT + TTA}. Every other row is
+an ablation and is reported whatever its score.
+
+\section{Setup}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+Machine & MacBook Pro, Apple M5 Pro, 24 GB unified memory, MPS (float32, no AMP) \\
+Software & conda env \texttt{cifar10}: Python 3.12.16, PyTorch 2.15.0, torchvision 0.29.2 (same torch/torchvision as Log 1) \\
+Lab data & PlantVillage colour, 38 classes, fixed 70/15/15 split (seed 42): train 38{,}013 \\
+Field data & PlantDoc \texttt{train/}+\texttt{test/}, 2{,}572 images, 28 classes mapped to PlantVillage \\
+Stage 1 & backbone frozen, 3 epochs, AdamW lr $10^{-3}$ \\
+Stage 2 & all layers, 25 epochs, AdamW lr $10^{-4}$, cosine decay, label smoothing 0.1 \\
+Common & batch 64, weight decay $10^{-4}$, seed 42, 10 augmentation workers \\
+Selection & best synthetic-field val epoch; WiSE-FT $\alpha$ on synthetic-field val \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Runs (all 28 epochs = 3 freeze + 25 fine-tune, 70\% lab split):
+\begin{itemize}[nosep]
+  \item \textbf{V1} \texttt{lab\_field\_28}: A1 + A2.
+  \item \textbf{V3} \texttt{lab\_synth\_28}: A1 + A2 + B.
+  \item \textbf{+E}, \textbf{V4}: inference-time additions on top of the
+  trained runs (no retraining).
+\end{itemize}
+
+\section{Results: lab $\rightarrow$ field}
+\label{sec:results}
+
+All rows are scored on the identical 2{,}572 PlantDoc images, so every
+comparison is paired. Baselines A and B are the Log 1 checkpoints,
+re-scored with the extended evaluator (identical numbers, verified).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{../results/tables/table_main.tex}
+\caption{Field results (\%). $\Delta$: paired bootstrap 95\% CI (10{,}000
+resamples); $p_{\mathrm{Holm}}$: exact McNemar vs baseline A,
+Holm-corrected over all rows. \emph{Off-field}: share of predictions that
+land in one of the 10 lab classes with no field images at all (always
+wrong). \emph{PD test}: PlantDoc official test split ($n=236$). Rows with
+identical predictions on every image are merged: V3+WiSE $\equiv$ V3 and
+V3+TTA $\equiv$ V3+WiSE+TTA, because WiSE-FT selected $\alpha=1.0$
+(Section~\ref{sec:wise}).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{field_top1.png}
+\caption{Field top-1 with Wilson 95\% CI. Grey: Log 1 baselines; dark blue:
+the final pipeline fixed a priori.}
+\label{fig:top1}
+\end{figure}
+
+\paragraph{Headline} The final pipeline (V3 + WiSE-FT + TTA) reaches
+\textbf{37.09\%} field top-1 (95\% CI 35.25--38.98) against 25.04\% for
+baseline A: \textbf{+12.05 percentage points} (paired bootstrap CI
++10.2 to +13.9), a 48\% relative gain, exact McNemar
+$p<10^{-4}$ (466 images fixed, 156 broken). The confidence intervals of
+baseline and final model do not overlap. Top-5 rises from 54.9\% to 69.3\%,
+macro F1 from 0.223 to 0.341, healthy-vs-diseased from 77.5\% to 84.6\%,
+and the PlantDoc official test split from 31.8\% to 41.5\%. The model and
+its size are unchanged.
+
+\paragraph{Augmentation alone is not enough} V1 (A1 + A2, 28 epochs)
+reaches 26.32\%: +1.28\,pp over A, not significant (Holm $p=0.18$, CI
+$-0.2$ to $+2.7$). Stronger geometry, colour and occlusion augmentation
+plus MixUp/CutMix, on top of a schedule more than twice as long, barely
+moves field accuracy: every training image still shows a lab background.
+Its synthetic validation accuracy tells the same story (74.3\% vs 97.9\%
+for V3).
+
+\begin{table}[H]
+\centering
+\small
+\input{../results/tables/table_incremental.tex}
+\caption{What each step adds on top of the previous one (paired exact
+McNemar, Holm-corrected over these contrasts).}
+\label{tab:inc}
+\end{table}
+
+\paragraph{Omnibus tests} Across A, V1, V3 and V3+E, Cochran's Q on the
+per-image outcomes is 349.3 (df 3, $p<10^{-4}$; for 0/1 outcomes the
+Friedman test of the plan reduces to Cochran's Q). Friedman on per-class
+F1 (28 classes as blocks): $\chi^2=36.7$, $p<10^{-4}$; mean ranks A 3.34,
+V1 3.05, V3 1.98, V3+E 1.63 with Nemenyi critical difference 0.89, so
+V3 and V3+E are significantly better than both A and V1, while V1 is
+indistinguishable from A and V3+E from V3.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{../results/tables/table_secondary.tex}
+\caption{Secondary metrics (\%). \emph{28-way}: argmax restricted to the 28
+classes that exist in the field set. \emph{Conf.}: mean top-1 confidence
+on correct / wrong predictions. \emph{Cov./acc.\ @0.6}: share of images
+above the server's 0.6 confidence threshold and accuracy on them.
+\emph{Synth-val}: synthetic-field validation accuracy of the checkpoint
+(the selection signal; not defined for TTA rows or for B, which trained on
+the validation leaves). \emph{Train min}: wall-clock training time.}
+\label{tab:sec}
+\end{table}
+
+\subsection{What helped, what did not}
+
+\paragraph{B (synthetic backgrounds) is the decisive step} Same
+augmentation, same MixUp/CutMix, same schedule: adding the composited
+backgrounds takes V1 to V3, \textbf{+9.95\,pp} (CI +8.2 to +11.7; 401
+images fixed vs 145 broken; $p<10^{-4}$). This matches the diagnosis of
+Log 1: the baseline had learnt the lab background, so it was pushed onto a
+few lab classes as soon as the background changed. Once every second
+training image shows the leaf in an unrelated scene, the background stops
+being a usable cue. The baseline already loses 40 points on the synthetic
+validation set (99.7\% lab val $\rightarrow$ 59.3\%), which is why that set
+is a sensible lab-only selection signal.
+
+\paragraph{E: WiSE-FT chose $\alpha=1$, TTA helps a little}
+\label{sec:wise}
+On the synthetic validation set accuracy rises monotonically with $\alpha$
+(68.2\% at $\alpha=0$, the linear probe, to 97.9\% at $\alpha=1$), so the
+rule selects $\alpha=1.0$ and WiSE-FT is a no-op for V3. The field curve,
+computed for analysis only, is flat between $\alpha=0.6$ and $1.0$
+(36.3--36.9\%, Figure~\ref{fig:wise}): with background diversity already in
+training, the fine-tuned weights no longer lose the robustness that WiSE-FT
+recovers in the original paper. For V1 it selects
+$\alpha=0.9$ (+0.4\,pp together with TTA). Flip TTA is fixed a priori and
+adds +0.82\,pp on V3 (CI +0.1 to +1.5; Holm $p=0.088$, so not significant
+after correction, Table~\ref{tab:inc}); on baseline A it does nothing
+($-0.08$\,pp). E is cheap and harmless, but it is not where the gain comes
+from.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{wise_ft.png}
+\caption{WiSE-FT for V1 (left) and V3 (right). The synthetic-field
+validation set (blue) selects $\alpha$ (dashed line); the field curve
+(orange) was computed afterwards for analysis and played no part in any
+choice.}
+\label{fig:wise}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{training_curves.png}
+\caption{Training dynamics of V1 (left) and V3 (right). Training accuracy is
+measured against MixUp/CutMix targets, so it stays below validation
+accuracy; dotted line = end of the frozen stage. V1 plateaus at
+$\approx$74\% on synthetic-field validation, V3 at $\approx$98\% after
+$\approx$20 fine-tuning epochs. Lab-validation curves: local appendix.}
+\label{fig:curves}
+\end{figure}
+
+\paragraph{D: two-stage leaf crop does not help}
+The lab-trained segmenter is accurate on its own synthetic validation data
+(foreground IoU 0.969), and its crops look sensible on field photos
+(Figure~\ref{fig:twostage}). Yet V4 scores 36.39\% vs 37.09\% for the same
+classifier on the full image (Table~\ref{tab:inc}). The mean crop keeps 76\%
+of the image; on multi-leaf scenes the box covers almost everything, and
+where it does zoom in (497 images keep less than half of the frame) it
+sometimes discards diseased neighbouring leaves. PlantDoc photos are already
+leaf-centred, so there is little background to remove, and the classifier
+trained with B no longer needs it removed. Stage D is therefore not part of
+the recommended pipeline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{two_stage_examples.jpg}
+\caption{Two-stage crops (blue boxes) on 12 random PlantDoc images. A box
+running along the tile border means the crop keeps (almost) the whole
+image.}
+\label{fig:twostage}
+\end{figure}
+
+\subsection{Error analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{per_class_f1.png}
+\caption{Per-class field F1, baseline A (grey) vs final pipeline (blue),
+sorted by gain. 24 of 28 classes improve, 3 regress, Tomato spider mites
+stays at 0.}
+\label{fig:perclass}
+\end{figure}
+
+\begin{itemize}[nosep]
+  \item \textbf{The prediction collapse is largely gone.} Baseline A sent
+  421 field images to \texttt{Strawberry\_\_\_Leaf\_scorch}, a class with no
+  field images, and 534 to \texttt{Tomato\_\_\_Late\_blight}. The final
+  model sends 318 to Tomato late blight and none of the top-6 predicted
+  classes is an off-field class; predictions into the 10 off-field classes
+  fall from 24.2\% to 12.6\%.
+  \item \textbf{Biggest per-class gains}: healthy Strawberry, Pepper,
+  Soybean and Grape, Pepper bacterial spot, Potato late blight and Corn
+  northern leaf blight (F1 +0.2 to +0.5).
+  \item \textbf{Remaining confusions are mostly within a crop}: Corn
+  northern leaf blight and common rust $\rightarrow$ Cercospora gray leaf
+  spot (57 each), Potato late blight $\rightarrow$ Tomato late blight (31),
+  Tomato leaf mold $\rightarrow$ Tomato late blight (30). Crop accuracy is
+  therefore much higher than disease accuracy (Table~\ref{tab:sec}).
+  \item \textbf{Regressions}: Tomato healthy (F1 0.14 $\rightarrow$ 0;
+  33 of 63 now called Tomato late blight) and Peach healthy (36 of 111
+  called Orange Haunglongbing, an off-field class whose yellow mottling
+  resembles sunlit peach foliage). Squash powdery mildew, the one class
+  that already transferred, stays high (0.80 $\rightarrow$ 0.77).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{field_confusion_wise_tta.png}
+\caption{Final pipeline: field confusion matrix (28 true field classes
+$\times$ 38 predicted lab classes). Compare Log 1, Figure 4: the dark
+off-field columns (Strawberry leaf scorch) have disappeared.}
+\end{figure}
+
+\section{Cost}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Item} & \textbf{Baseline A (Log 1)} & \textbf{Final pipeline} \\
+\midrule
+Training (M5 Pro, MPS) & 18.1 min (12 epochs) & 53.0 min (28 epochs) \\
+One-off preparation & --- & 1.1 GB download; masks 18 s, backgrounds 7 s, synthetic val 4 s \\
+Model & MobileNetV3-L, 4.25 M params & same (16.4 MB checkpoint) \\
+Latency, batch 1 & 4.57 ms (Log 1); 5.16 ms re-measured today & 5.16 ms; 5.95 ms with TTA \\
+Two-stage (not recommended) & --- & + LR-ASPP segmenter (3.2 M params): 11.4 ms in total \\
+\bottomrule
+\end{tabularx}
+\caption{Cost. Latency: batch 1 on MPS, 10 warm-up + 100 timed passes
+(\texttt{benchmark\_pipeline.py}); the same network measured 4.57\,ms in
+Log 1, i.e.\ the difference is run-to-run variation, not the recipe. TTA runs
+the image and its mirror as one batch of two. All variants are far inside the
+server's 18\,ms budget.}
+\end{table}
+
+\noindent Per epoch, V3 costs $\approx$120\,s against 101\,s for the
+baseline recipe: online compositing runs in 10 CPU workers
+($\approx$1{,}650 composites/s, measured) and keeps the GPU fed, so the
+extra cost is the longer schedule, not the data pipeline. V1 took 62.1 min
+because the segmenter of stage D (28 min) was trained on the same GPU
+during most of its first ten fine-tuning epochs (up to 223\,s per epoch);
+outside that window V1 ran at 112--126\,s per epoch, the same range as V3.
+
+\section{Expectations, limitations, next steps}
+
+\paragraph{Against the action plan} The plan expected 35--40\% for A1+A2,
+45--55\% with B and 55--65\% with D. Measured: 26.3\% (V1), 36.3\% (V3), 37.1\% (V3+E) and 36.4\%
+(V4). The direction is right and B is as decisive as planned, but every
+estimate was optimistic. B delivers a
+large, significant gain, but compositing clean lab leaves onto random scenes
+does not reproduce everything that differs in field photos: lesion
+appearance at different disease stages, leaves still attached to the
+plant, overlapping foliage of the \emph{same} species, camera optics.
+
+\paragraph{Limitations}
+\begin{itemize}[nosep]
+  \item One seed per run; the paired tests account for image-level noise
+  but not for seed-to-seed variance of training.
+  \item The synthetic validation set is a proxy: it ranks epochs and
+  $\alpha$ well within a run, but its absolute level (97.9\%) is far above
+  field accuracy and it favours the recipe that generated it.
+  \item Variant V2 (40 epochs) and the 100\%-lab versions of the new
+  recipes were not run: the V3 selection metric plateaus after
+  $\approx$20 fine-tuning epochs (Figure~\ref{fig:curves}) and Log 1 showed
+  that more lab data of the same kind does not move field accuracy
+  ($p=0.54$).
+  \item SAM was not tried for stage D; given that cropping itself does
+  not help on PlantDoc, a better mask is unlikely to change that.
+\end{itemize}
+
+\paragraph{Next steps (still lab-only training)}
+\begin{enumerate}[nosep]
+  \item Background realism: composite onto \emph{foliage} backgrounds
+  (healthy-leaf photos of the same crop) and add synthetic shadows /
+  specular highlights; this targets the remaining within-crop confusions.
+  \item Raise \texttt{synth\_p} above 0.5 and add a few seeds to measure
+  training variance.
+  \item Server: report the top-3 classes when confidence is below 0.6
+  (top-3 = 61.6\% for the final pipeline, against 44.7\% for the
+  baseline). At the 0.6 threshold the final model answers twice as often
+  (28.7\% vs 14.2\% of images) and is right more often when it does
+  (59.5\% vs 52.9\%), but 299 confident errors remain: the threshold alone
+  does not make field answers trustworthy.
+\end{enumerate}
+
+\section{Artifacts and reproduction}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\texttt{ml/augmentation.py} & A1 transforms; A2 \texttt{BatchMixer} (MixUp/CutMix) \\
+\texttt{ml/synthetic\_data.py} & masks, background pools, \texttt{Compositor}, fixed synthetic val set \\
+\texttt{ml/dataset.py}, \texttt{ml/train.py} & recipes \texttt{baseline}/\texttt{field}/\texttt{synth}; synthetic-val selection; saves \texttt{lp.pt}, \texttt{best.pt}, \texttt{last.pt} \\
+\texttt{ml/wise\_ft.py} & WiSE-FT, $\alpha$ chosen on synthetic val \\
+\texttt{ml/segment.py}, \texttt{ml/two\_stage\_eval.py} & stage D: leaf segmenter + crop \\
+\texttt{ml/evaluate\_field.py} & field evaluation, now with \texttt{--tta}, \texttt{--tag}, saved probabilities \\
+\texttt{ml/benchmark\_pipeline.py} & batch-1 latency of every inference variant \\
+\texttt{ml/compare.py} & all statistics, tables and figures of this log \\
+\texttt{ml/run\_experiment.sh} & one run end to end: train, field eval, WiSE-FT, lab test \\
+\texttt{results\_comparison.md} & all numbers as a Markdown table \\
+\texttt{results/results\_comparison.json} & all numbers and tests, machine-readable \\
+\texttt{results/<run>/}, \texttt{results/figures/} & per-run field reports, predictions, confusion matrices; figures \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[style=cmd]
+# from untung/ml/ (conda env cifar10 or the repo .venv)
+python synthetic_data.py backgrounds  # Places365 shard + DTD, 2 pools
+python synthetic_data.py masks        # segmented -> masks (~20 s)
+python synthetic_data.py val          # fixed synthetic validation set
+./run_experiment.sh lab_synth_28 --recipe synth \
+    --freeze-epochs 3 --finetune-epochs 25
+./run_experiment.sh lab_field_28 --recipe field \
+    --freeze-epochs 3 --finetune-epochs 25
+python segment.py
+python two_stage_eval.py --checkpoint ../runs/lab_synth_28/wise.pt
+python benchmark_pipeline.py
+python compare.py                     # statistics, tables, figures
+\end{lstlisting}
+
+\paragraph{MPS note (extends Log 1, gotcha 1)} The QoS fix in
+\texttt{train.py} did not cover the evaluation scripts: run from a
+background job, one PlantDoc evaluation took $\approx$40 minutes instead of
+$<$1 minute. The fix now lives in \texttt{config.py}, which every script
+imports.
+
+\end{document}

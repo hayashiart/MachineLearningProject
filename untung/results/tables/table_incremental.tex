@@ -1,0 +1,10 @@
+\begin{tabular}{l l c r r}
+\toprule
+\textbf{Step} & \textbf{Contrast} & \textbf{$\Delta$ top-1 [95\% CI]} & \textbf{Only old / new} & \textbf{$p_{\mathrm{Holm}}$} \\
+\midrule
+A1+A2 + longer schedule (28 vs 12 ep) & V1 vs A & $+1.28$ [$-0.2$, $+2.7$] & 163 / 196 & 0.18 \\
+B: synthetic backgrounds & V3 vs V1 & $+9.95$ [$+8.2$, $+11.7$] & 145 / 401 & $<10^{-4}$ \\
+E: WiSE-FT + TTA (inference only) & V3+E vs V3 & $+0.82$ [$+0.1$, $+1.5$] & 32 / 53 & 0.088 \\
+D: two-stage leaf crop & V4 vs V3+E & $-0.70$ [$-1.8$, $+0.4$] & 118 / 100 & 0.25 \\
+\bottomrule
+\end{tabular}

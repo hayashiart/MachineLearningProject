@@ -1,0 +1,58 @@
+{
+  "checkpoint": "../runs/lab_synth_28/best.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "PlantVillage train split (70%) + online synthetic backgrounds (p=0.5)",
+  "recipe": "synth",
+  "selection": "synthetic-field val acc",
+  "wise_alpha": null,
+  "tta": true,
+  "field_skipped_unreadable": 0,
+  "field_images": 2572,
+  "field_classes": 28,
+  "top1_accuracy": 0.3709,
+  "top1_correct": 954,
+  "top1_ci95_wilson": [
+    0.3525,
+    0.3898
+  ],
+  "top3_accuracy": 0.6155,
+  "top5_accuracy": 0.6928,
+  "macro_f1_field_classes": 0.3408,
+  "weighted_f1_field_classes": 0.3733,
+  "restricted_28way_accuracy": 0.397,
+  "crop_accuracy": 0.6065,
+  "healthy_vs_diseased_accuracy": 0.8456,
+  "plantdoc_official_test_top1": 0.4153,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.5551,
+  "mean_conf_wrong": 0.4021,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.2869,
+  "accuracy_at_threshold": 0.5949,
+  "wrong_but_confident": 299,
+  "most_predicted_classes": [
+    [
+      "Tomato___Late_blight",
+      318
+    ],
+    [
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      162
+    ],
+    [
+      "Corn_(maize)___Northern_Leaf_Blight",
+      157
+    ],
+    [
+      "Tomato___Septoria_leaf_spot",
+      151
+    ],
+    [
+      "Tomato___Early_blight",
+      135
+    ]
+  ],
+  "lab_val_acc_at_save": 0.992388904094696,
+  "synth_val_acc_at_save": 0.9790080785751343
+}

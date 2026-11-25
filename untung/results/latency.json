@@ -1,0 +1,10 @@
+{
+  "device": "mps",
+  "torch": "2.15.0",
+  "plain_ms": 5.16,
+  "tta_ms": 5.95,
+  "segmenter_ms": 5.47,
+  "two_stage_tta_ms": 11.42,
+  "segmenter_params": 3218308,
+  "classifier_params": 4250710
+}

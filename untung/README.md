@@ -8,6 +8,67 @@ Compared against:
 - Mustafa — EfficientNet-B0, MPS
 - Sebastien — EfficientNet-B0, CUDA
 
+## Update Nov 25, 2026: PlantDoc `train/` used for training (Experiment Log 3)
+
+Protocol change: **PlantVillage + PlantDoc `train/` for training, official
+PlantDoc `test/` (236 images) as the test set**. 15 `train/` images that
+duplicate test images were removed from training; 363 `train/` images form
+the PlantDoc validation split that selects the epoch. Write-up:
+`report/experiment_log_v3.pdf`; all numbers: `results_log3.md`.
+
+| Model (PlantDoc test, n = 236) | Top-1 [95 % CI] | Δ vs Log 2 final | Top-5 | Macro F1 | PD val |
+|---|---|---|---|---|---|
+| Lab only, Log 2 final (V3 + WiSE + TTA) | 41.5 % [35.4, 47.9] | — | 74.2 % | 0.409 | — |
+| PlantDoc only (+ TTA) | 68.6 % (70.3 %) | +27.1 pp | 95.3 % | 0.683 | 73.0 % |
+| Lab + PlantDoc (+ TTA) | 66.1 % (67.8 %) | +24.6 pp | 93.6 % | 0.655 | 73.8 % |
+| **Lab + synth. bg + PlantDoc + TTA (final, best PD val)** | **65.2 % [59.0, 71.0]** | **+23.7 pp** (p < 1e-4) | 94.1 % | 0.643 | 75.5 % |
+
+- Field data in training is the dominant factor: +22–29 pp for every recipe.
+- The three field-trained recipes are **statistically tied** on 236 images
+  (PlantDoc only vs final recipe −4.7 pp [−10.6, +1.3], p = 0.53; validation
+  ranks them the other way round). Synthetic backgrounds no longer help.
+- 10 of the 15 duplicated test images carry a different label in `train/`,
+  so PlantDoc test labels are noisy.
+- `weights/best.pt` (handover) is unchanged. The Log 2 state is backed up
+  locally in `backup/2026-11-23_lab-only/` (`restore.sh`, not in git).
+
+```bash
+cd untung/ml
+python field_splits.py
+export FIELD_SUBSET=test NO_WISE=1
+./run_experiment.sh mix_synth_28 --recipe synth --field-train mix --freeze-epochs 3 --finetune-epochs 25
+python compare_log3.py
+```
+
+## Update Nov 23, 2026: lab → field improved to 37.1 % (Experiment Log 2)
+
+`action_plan.md` executed, still **train on PlantVillage only, test on
+PlantDoc only, same MobileNetV3-Large**. Write-up: `report/experiment_log_v2.pdf`;
+all numbers: `results_comparison.md`.
+
+| Variant (field n = 2,572) | Field top-1 [95 % CI] | Δ vs A | Top-5 | Macro F1 |
+|---|---|---|---|---|
+| A baseline (Nov 11) | 25.04 % [23.4, 26.8] | — | 54.9 % | 0.223 |
+| V1 field aug + MixUp/CutMix, 28 ep | 26.32 % [24.7, 28.1] | +1.3 pp (n.s.) | 55.2 % | 0.244 |
+| V3 + synthetic backgrounds | 36.28 % [34.4, 38.1] | +11.2 pp | 69.4 % | 0.331 |
+| **V3 + WiSE-FT + flip TTA (final, fixed a priori)** | **37.09 % [35.2, 39.0]** | **+12.1 pp** (McNemar p < 1e-4) | 69.3 % | 0.341 |
+| V4 two-stage leaf crop | 36.39 % [34.5, 38.3] | +11.4 pp (−0.7 vs final, n.s.) | 69.2 % | 0.330 |
+
+- The gain is the **synthetic backgrounds** (B): PlantVillage leaves cut out
+  with the dataset's own `segmented` masks and composited online onto
+  Places365/DTD photos (no plant-disease imagery). Augmentation alone does
+  almost nothing.
+- Checkpoints and the WiSE-FT α are selected on a **synthetic-field
+  validation set** (lab-val leaves on held-out backgrounds), never on PlantDoc.
+- Same model, same size; latency 5.2 ms (6.0 ms with TTA) on MPS.
+
+```bash
+cd untung/ml
+python synthetic_data.py backgrounds && python synthetic_data.py masks && python synthetic_data.py val
+./run_experiment.sh lab_synth_28 --recipe synth --freeze-epochs 3 --finetune-epochs 25
+python compare.py
+```
+
 ## Reported result: lab → field (run of Nov 11, 2026)
 
 In-domain (lab → lab) accuracy is deliberately **not** reported: on

@@ -17,9 +17,24 @@ __pycache__/
 
 # in-domain (lab->lab) artifacts: local only, not reported
 untung/results/mobilenetv3_mps_full/
-untung/results/*/history.json
-untung/results/*/curves.png
-untung/results/*/results.json
-untung/results/*/report.txt
-untung/results/*/confusion_matrix.png
-untung/results/*/train_summary.json
+untung/results/**/history.json
+untung/results/**/curves.png
+untung/results/**/results.json
+untung/results/**/report.txt
+untung/results/**/confusion_matrix.png
+untung/results/**/train_summary.json
+untung/results/**/wise_ft.json
+
+# local snapshots of earlier experiment states
+backup/
+
+# in-domain (lab->lab) report appendices + LaTeX build files: local only
+untung/report/*lab_appendix*
+untung/report/*withlab_local*
+untung/report/*.aux
+untung/report/*.log
+untung/report/*.out
+
+# per-run WiSE-FT curves include lab val: local only (results/figures/wise_ft.png is the field-only version)
+untung/results/**/wise_ft.log
+untung/results/lab_*/wise_ft.png

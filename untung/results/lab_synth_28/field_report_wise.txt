@@ -1,0 +1,67 @@
+checkpoint: ../runs/lab_synth_28/wise.pt
+model: mobilenet_v3_large
+train_data: PlantVillage train split (70%) + online synthetic backgrounds (p=0.5)
+recipe: synth
+selection: synthetic-field val acc + WiSE-FT alpha on synthetic-field val
+wise_alpha: 1.0
+tta: False
+field_skipped_unreadable: 0
+field_images: 2572
+field_classes: 28
+top1_accuracy: 0.3628
+top1_correct: 933
+top1_ci95_wilson: [0.3444, 0.3815]
+top3_accuracy: 0.6085
+top5_accuracy: 0.694
+macro_f1_field_classes: 0.3313
+weighted_f1_field_classes: 0.3638
+restricted_28way_accuracy: 0.3911
+crop_accuracy: 0.5964
+healthy_vs_diseased_accuracy: 0.8441
+plantdoc_official_test_top1: 0.4153
+plantdoc_official_test_n: 236
+chance_top1_38way: 0.0263
+mean_conf_correct: 0.5639
+mean_conf_wrong: 0.4051
+conf_threshold: 0.6
+coverage_at_threshold: 0.2943
+accuracy_at_threshold: 0.5746
+wrong_but_confident: 322
+most_predicted_classes: [('Tomato___Late_blight', 315), ('Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot', 163), ('Tomato___Septoria_leaf_spot', 149), ('Corn_(maize)___Northern_Leaf_Blight', 149), ('Tomato___Early_blight', 134)]
+lab_val_acc_at_save: 0.9924
+synth_val_acc_at_save: 0.979
+
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab     0.8077    0.2258    0.3529        93
+                          Apple___Cedar_apple_rust     0.4615    0.1364    0.2105        88
+                                   Apple___healthy     0.3500    0.0769    0.1261        91
+                               Blueberry___healthy     0.2475    0.2174    0.2315       115
+                 Cherry_(including_sour)___healthy     0.0985    0.2281    0.1376        57
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     0.2822    0.6765    0.3983        68
+                       Corn_(maize)___Common_rust_     0.4000    0.1724    0.2410       116
+               Corn_(maize)___Northern_Leaf_Blight     0.7248    0.5654    0.6353       191
+                                 Grape___Black_rot     0.4054    0.4688    0.4348        64
+                                   Grape___healthy     0.7200    0.5217    0.6050        69
+                                   Peach___healthy     0.0000    0.0000    0.0000       111
+                     Pepper,_bell___Bacterial_spot     0.5375    0.6056    0.5695        71
+                            Pepper,_bell___healthy     0.4342    0.5410    0.4818        61
+                             Potato___Early_blight     0.3158    0.2586    0.2844       116
+                              Potato___Late_blight     0.4352    0.4476    0.4413       105
+                               Raspberry___healthy     0.6750    0.6807    0.6778       119
+                                 Soybean___healthy     0.4516    0.2154    0.2917        65
+                           Squash___Powdery_mildew     0.8214    0.7077    0.7603       130
+                              Strawberry___healthy     0.7209    0.6458    0.6813        96
+                           Tomato___Bacterial_spot     0.1538    0.0364    0.0588       110
+                             Tomato___Early_blight     0.2761    0.4205    0.3333        88
+                              Tomato___Late_blight     0.2222    0.6306    0.3286       111
+                                Tomato___Leaf_Mold     0.3462    0.0989    0.1538        91
+                       Tomato___Septoria_leaf_spot     0.4027    0.3974    0.4000       151
+     Tomato___Spider_mites Two-spotted_spider_mite     0.0000    0.0000    0.0000         2
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus     0.3951    0.4211    0.4076        76
+                      Tomato___Tomato_mosaic_virus     0.1667    0.0185    0.0333        54
+                                  Tomato___healthy     0.0000    0.0000    0.0000        63
+
+                                         micro avg     0.4160    0.3628    0.3875      2572
+                                         macro avg     0.3876    0.3363    0.3313      2572
+                                      weighted avg     0.4243    0.3628    0.3638      2572

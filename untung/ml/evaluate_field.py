@@ -4,12 +4,13 @@ PlantDoc folders are mapped to PlantVillage classes (field_mapping.json).
 The model still predicts over all 38 lab classes; field data is never used
 for training or checkpoint selection.
 
-Produces in the run directory:
+Produces in the run directory (suffix `_<tag>` when --tag is given):
   field_report.txt, field_results.json, field_confusion.png,
-  field_predictions.csv
+  field_predictions.csv, field_probs.npy
 
 Usage:
     python evaluate_field.py --checkpoint ../runs/<run>/best.pt
+    python evaluate_field.py --checkpoint ../runs/<run>/best.pt --tta --tag tta
 """
 
 import argparse
@@ -71,9 +72,9 @@ def collect_field(class_to_idx):
 
 
 class FieldDataset(Dataset):
-    def __init__(self, samples):
+    def __init__(self, samples, transform=None):
         self.samples = samples
-        self.transform = ds.build_transforms(train=False)
+        self.transform = transform or ds.build_transforms(train=False)
 
     def __len__(self):
         return len(self.samples)
@@ -83,11 +84,27 @@ class FieldDataset(Dataset):
         return self.transform(Image.open(path).convert("RGB")), label
 
 
-@torch.no_grad()
-def predict(net, loader, device):
+def load_checkpoint(path, device):
+    ckpt = torch.load(path, map_location=device, weights_only=False)
+    net = M.build_model(len(ckpt["classes"]), pretrained=False).to(device)
+    net.load_state_dict(ckpt["model_state_dict"])
     net.eval()
-    probs = [net(x.to(device)).softmax(1).cpu() for x, _ in loader]
-    return torch.cat(probs).numpy()
+    return net, ckpt
+
+
+@torch.no_grad()
+def predict(net, loader, device, tta: bool = False):
+    """Softmax over the 38 lab classes. TTA = mean of the image and its
+    horizontal mirror (fixed a priori, not tuned on field data)."""
+    net.eval()
+    out = []
+    for x, _ in loader:
+        x = x.to(device)
+        p = net(x).softmax(1)
+        if tta:
+            p = 0.5 * (p + net(torch.flip(x, dims=[3])).softmax(1))
+        out.append(p.cpu())
+    return torch.cat(out).numpy()
 
 
 def plot_confusion(cm, row_names, col_names, title, out_path):
@@ -104,26 +121,7 @@ def plot_confusion(cm, row_names, col_names, title, out_path):
     plt.close(fig)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--checkpoint", required=True)
-    ap.add_argument("--device", default=None)
-    args = ap.parse_args()
-
-    ckpt_path = Path(args.checkpoint)
-    run_dir = ckpt_path.parent
-    device = torch.device(args.device or config.pick_device())
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
-    classes = ckpt["classes"]
-    class_to_idx = {c: i for i, c in enumerate(classes)}
-    net = M.build_model(len(classes), pretrained=False).to(device)
-    net.load_state_dict(ckpt["model_state_dict"])
-
-    samples, skipped = collect_field(class_to_idx)
-    loader = DataLoader(FieldDataset(samples), batch_size=config.BATCH_SIZE,
-                        shuffle=False, num_workers=config.NUM_WORKERS)
-    probs = predict(net, loader, device)
-
+def field_metrics(probs, samples, classes):
     y = np.array([s[1] for s in samples])
     subset = np.array([s[2] for s in samples])
     pred = probs.argmax(1)
@@ -144,13 +142,8 @@ def main():
     pred_counts = np.bincount(pred, minlength=len(classes))
     top_pred = [(classes[i], int(pred_counts[i]))
                 for i in np.argsort(-pred_counts)[:5]]
-
-    results = {
-        "checkpoint": str(ckpt_path),
-        "model": ckpt.get("model_name"),
-        "train_data": ckpt.get("train_data", "lab train split (70%)"),
+    return {
         "field_images": n,
-        "field_skipped_unreadable": len(skipped),
         "field_classes": len(present),
         "top1_accuracy": round(float(correct.mean()), 4),
         "top1_correct": k,
@@ -159,6 +152,8 @@ def main():
         "top5_accuracy": round(float((top5 == y[:, None]).any(1).mean()), 4),
         "macro_f1_field_classes": round(float(
             f1_score(y, pred, labels=present, average="macro", zero_division=0)), 4),
+        "weighted_f1_field_classes": round(float(
+            f1_score(y, pred, labels=present, average="weighted", zero_division=0)), 4),
         "restricted_28way_accuracy": round(float((restricted == y).mean()), 4),
         "crop_accuracy": round(float((crop[pred] == crop[y]).mean()), 4),
         "healthy_vs_diseased_accuracy": round(float((healthy[pred] == healthy[y]).mean()), 4),
@@ -172,30 +167,82 @@ def main():
         "accuracy_at_threshold": round(float(correct[accepted].mean()), 4) if accepted.any() else None,
         "wrong_but_confident": int((~correct & accepted).sum()),
         "most_predicted_classes": top_pred,
-        "lab_val_acc_at_save": ckpt.get("val_acc"),
     }
 
+
+def write_outputs(out_dir: Path, tag: str, probs, samples, classes, results,
+                  title_extra: str = ""):
+    sfx = f"_{tag}" if tag else ""
+    y = np.array([s[1] for s in samples])
+    pred = probs.argmax(1)
+    conf = probs.max(1)
+    present = sorted(set(y.tolist()))
     names = [classes[i] for i in present]
     report = classification_report(y, pred, labels=present, target_names=names,
                                    digits=4, zero_division=0)
     summary = "\n".join(f"{k_}: {v}" for k_, v in results.items())
-    (run_dir / "field_report.txt").write_text(summary + "\n\n" + report)
-    (run_dir / "field_results.json").write_text(json.dumps(results, indent=2))
+    (out_dir / f"field_report{sfx}.txt").write_text(summary + "\n\n" + report)
+    (out_dir / f"field_results{sfx}.json").write_text(json.dumps(results, indent=2))
+    np.save(out_dir / f"field_probs{sfx}.npy", probs.astype(np.float32))
 
     cm = confusion_matrix(y, pred, labels=list(range(len(classes))))[present]
     plot_confusion(cm, names, classes,
-                   f"Field confusion - trained on {results['train_data']}, "
-                   f"tested on PlantDoc (n={n})", run_dir / "field_confusion.png")
+                   f"Field confusion - {results.get('train_data', '')}{title_extra}, "
+                   f"tested on PlantDoc (n={len(y)})", out_dir / f"field_confusion{sfx}.png")
 
-    with open(run_dir / "field_predictions.csv", "w", newline="") as fh:
+    with open(out_dir / f"field_predictions{sfx}.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["path", "subset", "true", "pred", "confidence", "correct"])
         for (p, lbl, sub, _), pr, cf in zip(samples, pred, conf):
             w.writerow([p.relative_to(config.FIELD_ROOT), sub, classes[lbl],
                         classes[pr], f"{cf:.4f}", int(pr == lbl)])
-
     print(summary + "\n\n" + report)
-    print(f"Saved field_* artifacts -> {run_dir}")
+    print(f"Saved field_*{sfx} artifacts -> {out_dir}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--checkpoint", required=True)
+    ap.add_argument("--device", default=None)
+    ap.add_argument("--tta", action="store_true", help="average with h-flip")
+    ap.add_argument("--tag", default="", help="suffix for output files")
+    ap.add_argument("--subset", choices=["all", "test"], default="all",
+                    help="all = PlantDoc train/+test/ (Logs 1-2, lab-only models); "
+                         "test = official test/ only (Log 3, PlantDoc train/ was trained on)")
+    args = ap.parse_args()
+
+    ckpt_path = Path(args.checkpoint)
+    run_dir = ckpt_path.parent
+    device = torch.device(args.device or config.pick_device())
+    net, ckpt = load_checkpoint(ckpt_path, device)
+    classes = ckpt["classes"]
+    class_to_idx = {c: i for i, c in enumerate(classes)}
+
+    samples, skipped = collect_field(class_to_idx)
+    if args.subset == "test":
+        samples = [s for s in samples if s[2] == "test"]
+    loader = DataLoader(FieldDataset(samples), batch_size=config.BATCH_SIZE,
+                        shuffle=False, num_workers=config.NUM_WORKERS)
+    probs = predict(net, loader, device, tta=args.tta)
+
+    results = {
+        "field_subset": args.subset,
+        "field_train": ckpt.get("field_train", "none"),
+        "field_val_acc_at_save": ckpt.get("field_val_acc"),
+        "checkpoint": str(ckpt_path),
+        "model": ckpt.get("model_name"),
+        "train_data": ckpt.get("train_data", "lab train split (70%)"),
+        "recipe": ckpt.get("recipe", "baseline"),
+        "selection": ckpt.get("selection"),
+        "wise_alpha": ckpt.get("wise_alpha"),
+        "tta": args.tta,
+        "field_skipped_unreadable": len(skipped),
+        **field_metrics(probs, samples, classes),
+        "lab_val_acc_at_save": ckpt.get("val_acc"),
+        "synth_val_acc_at_save": ckpt.get("synth_val_acc"),
+    }
+    write_outputs(run_dir, args.tag, probs, samples, classes, results,
+                  " + TTA" if args.tta else "")
 
 
 if __name__ == "__main__":

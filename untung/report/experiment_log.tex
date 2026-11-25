@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=1.5em
+
+\lstdefinestyle{cmd}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray!50},
+  backgroundcolor=\color{gray!5},
+}
+
+\graphicspath{{./}{../results/}{../results/lab_mobilenetv3_mps/}{../results/fulllab_mobilenetv3_mps/}}
+
+\title{\textbf{LeafScan --- Experiment Log}\\[4pt]
+\large MobileNetV3-Large on PlantVillage, evaluated lab $\rightarrow$ field on
+PlantDoc, Apple MPS backend}
+\author{Untung Tanujaya \quad (Member A: Data and Training)}
+\date{November 11, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We train MobileNetV3-Large with ImageNet-pretrained weights on \textbf{lab
+data} (PlantVillage, 38 classes) on a MacBook Pro with Apple M5 Pro through the
+MPS backend, and evaluate it on \textbf{field data} it has never seen:
+PlantDoc, 2{,}572 internet photos of leaves on real plants (28 classes).
+Field top-1 is \textbf{25.04\%} (95\% CI 23.40--26.75) when trained on the
+shared 70\% lab split, and \textbf{25.43\%} (23.78--27.15) when trained on
+100\% of PlantVillage; a paired exact McNemar test on the same field images
+gives $p=0.54$, i.e.\ 43\% more lab data does not close the domain gap.
+Training costs 18.1 / 31.5 minutes and batch-1 inference 4.57 ms per image.
+In-domain (lab $\rightarrow$ lab) accuracy is deliberately \emph{not} reported
+here: it saturates for any modern backbone and only measures fit to lab
+artifacts. Those numbers are kept in a separate local appendix
+(\texttt{experiment\_log\_lab\_appendix.pdf}). We also document a
+macOS-specific performance pitfall (Background QoS throttling of Metal command
+queues) that made training $\sim$25$\times$ slower until diagnosed.
+\end{abstract}
+
+\section{Environment}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Machine & MacBook Pro, Apple M5 Pro, 24 GB unified memory \\
+OS & macOS 27.2 (build 26B123) \\
+Python & 3.12.7 (uv venv) \\
+PyTorch / torchvision & 2.15.0 / 0.29.2 \\
+Device & \texttt{mps} (Apple GPU), float32, no AMP \\
+MPS memory budget & \texttt{recommended\_max\_memory} = 18{,}186 MiB \\
+Env var & \texttt{PYTORCH\_ENABLE\_MPS\_FALLBACK=1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Data: lab and field}
+
+\paragraph{Lab data} PlantVillage (\texttt{spMohanty/PlantVillage-Dataset},
+\texttt{raw/color}): 54{,}305 labelled leaf images, 38 classes across 14 crops,
+photographed as single detached leaves on plain backgrounds under controlled
+light. Split \textbf{70/15/15} stratified by class, seed 42; the split lists are
+committed (\texttt{untung/ml/splits/}) so every team member trains and
+evaluates on identical data.
+
+\paragraph{Field data} PlantDoc (\texttt{pratikkayal/PlantDoc-Dataset},
+Cropped-PlantDoc, CC-BY-4.0): internet photos of leaves on real plants ---
+cluttered backgrounds, natural light, whole plants, stock photos. 2{,}572
+images (official \texttt{train/} 2{,}336 + \texttt{test/} 236), 28 classes, all
+mapped by name to a PlantVillage class (\texttt{ml/field\_mapping.json}); 10
+PlantVillage classes have no field counterpart. Field data is \emph{never}
+used for training, model selection or threshold tuning --- it is a fixed,
+shared yardstick.
+
+\paragraph{Preprocessing} resize $224\times224$ (train:
+\texttt{RandomResizedCrop} scale 0.8--1.0; eval: resize 256 + centre crop),
+ImageNet mean/std normalisation. Train-only augmentation: horizontal +
+vertical flips, rotation $\pm15^{\circ}$, colour jitter (0.2/0.2/0.2/0.05),
+Gaussian blur ($k=3$, $\sigma\in[0.1,1.0]$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{lab_vs_field.jpg}
+\caption{Same classes, lab (left, PlantVillage) vs field (right, PlantDoc).}
+\end{figure}
+
+\section{Model and recipe}
+
+\begin{sloppypar}
+MobileNetV3-Large (\texttt{IMAGENET1K\_V2} weights); the final
+classifier layer is replaced by \texttt{Linear(1280, 38)}. Total
+4{,}250{,}710 parameters (16.4 MB checkpoint).
+\end{sloppypar}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+Stage 1 (freeze) & backbone frozen, 2 epochs, AdamW lr $10^{-3}$ \\
+Stage 2 (fine-tune) & all layers, 10 epochs, AdamW lr $10^{-4}$, cosine decay, label smoothing 0.1 \\
+Both stages & weight decay $10^{-4}$, batch 64, CrossEntropyLoss, seed 42 \\
+Checkpointing & run A: best lab-validation epoch (selection signal only); run B: last epoch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Training}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{curves_train_only.png}
+\caption{Run A training dynamics: loss, training accuracy and learning-rate
+schedule over the 12 epochs (2 freeze + 10 fine-tune). Validation curves and
+per-epoch tables are in the local appendix.}
+\end{figure}
+
+Wall-clock on the M5 Pro (MPS): run A \textbf{18.1 min} (1{,}086 s), run B
+\textbf{31.5 min} (1{,}892 s) for the same 12 epochs over 38{,}013 vs 54{,}305
+images.
+
+\section{Lab $\rightarrow$ field results}
+\label{sec:field}
+
+\paragraph{Runs} Identical recipe and seed; only the amount of lab data differs.
+\begin{itemize}[nosep]
+  \item \textbf{A} \texttt{lab\_mobilenetv3\_mps}: 70\% lab train split
+  (38{,}013 images) --- the protocol every team member uses.
+  \item \textbf{B} \texttt{fulllab\_mobilenetv3\_mps}: 100\% of PlantVillage
+  (54{,}305), no validation set, checkpoint = last epoch
+  (\texttt{train.py --full-lab}).
+\end{itemize}
+
+Both are scored on the identical field set with the identical mapping.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r}
+\toprule
+\textbf{Metric (PlantDoc field set, $n=2{,}572$)} & \textbf{A (70\% lab)} & \textbf{B (100\% lab)} \\
+\midrule
+\textbf{Field top-1} & \textbf{25.04\%} & \textbf{25.43\%} \\
+\quad 95\% CI (Wilson) & 23.40--26.75 & 23.78--27.15 \\
+Field top-3 / top-5 & 44.71 / 54.94\% & 44.52 / 53.89\% \\
+Macro F1 (28 field classes) & 0.2225 & 0.2255 \\
+Top-1 restricted to the 28 field classes & 28.27\% & 28.42\% \\
+Crop correct (any disease) & 48.06\% & 47.28\% \\
+Healthy vs diseased & 77.45\% & 78.97\% \\
+PlantDoc official test only ($n=236$) & 31.78\% & 33.05\% \\
+Mean confidence, correct / wrong & 0.459 / 0.306 & 0.488 / 0.313 \\
+Coverage / accuracy at confidence $\geq 0.6$ & 14.19 / 52.88\% & 15.94 / 53.41\% \\
+Chance (38-way) & 2.63\% & 2.63\% \\
+Training time & 18.1 min & 31.5 min \\
+\bottomrule
+\end{tabular}
+\caption{The reported results: lab-trained MobileNetV3-Large on field data.}
+\end{table}
+
+\paragraph{A vs B is not significant} Both models are scored on the same
+images, so a paired test applies. Exact McNemar on the discordant pairs: 104
+images only A gets right, 114 only B, $p=0.54$
+(\texttt{results/field\_A\_vs\_B\_mcnemar.json}); the two models give the same
+prediction on 66.5\% of images. 43\% more lab data buys nothing on field data:
+the extra images come from the same lab distribution, so they do not teach the
+model what field photos look like.
+
+\paragraph{Why so low: domain shift} Lab images share background, lighting and
+framing, so a model can exploit those cues; on field photos they are absent,
+and in-domain accuracy (which saturates) says nothing about this. Evidence:
+\begin{enumerate}[nosep]
+  \item \emph{Not a training bug}: run A reproduces the earlier in-domain run
+  exactly (local appendix), so the pipeline is sound.
+  \item \emph{Prediction collapse}: run A predicts \texttt{Tomato\_\_\_Late\_blight}
+  534 times (true count in field: 111) and \texttt{Strawberry\_\_\_Leaf\_scorch}
+  421 times, a class with \emph{zero} field images (Figure~\ref{fig:fieldcm}).
+  \item \emph{Low, uninformative confidence}: mean top-1 confidence on field
+  images is only 0.31--0.49; $\sim$15\% of field images pass the server's 0.6
+  threshold, and those are right only $\sim$53\% of the time.
+  \item \emph{Partial knowledge survives}: crop is right 48\%, healthy/diseased
+  77--79\%, top-5 54--55\%; distinctive lesions transfer
+  (Squash powdery mildew F1 0.80).
+  \item \emph{Consistent with the literature}: Mohanty et al.\ (2016) report
+  31.4\% on internet images for PlantVillage-trained models; the PlantDoc paper
+  (Singh et al., 2020) reports 15.08\%.
+\end{enumerate}
+
+\paragraph{No leakage} 64-bit dHash nearest-neighbour search over all
+54{,}305 lab $\times$ 2{,}572 field images gave 167 candidates at Hamming
+distance $\leq 6$; pixel correlation (64$\times$64 grayscale) rejected all of
+them (max 0.816, threshold 0.95): they share plain backgrounds, not content.
+Confirmed duplicates: \textbf{0} (\texttt{results/field\_overlap.json}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{field_overlap_top.jpg}
+\caption{The three closest lab$\leftrightarrow$field candidate pairs (field
+left, lab right). The hash fires on similar silhouette and flat background;
+pixel correlation (max 0.816 $<$ 0.95) rejects all of them.}
+\label{fig:overlap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{lab_mobilenetv3_mps/field_confusion.png}
+\caption{Run A field confusion matrix (28 true field classes $\times$ 38
+predicted lab classes). Dark columns = collapse onto a few lab classes.}
+\label{fig:fieldcm}
+\end{figure}
+
+\paragraph{Takeaway} The field number is the honest one and the only one used
+for comparison; it is expected to be low for any lab-only model. Teammates'
+models must be scored on the same field set with the same mapping
+(\texttt{ml/field\_mapping.json} + \texttt{collect\_field()} in
+\texttt{evaluate\_field.py}).
+
+\section{Inference benchmark}
+
+Batch-1 latency (the server's access pattern), 10 warm-up + 50 timed forward
+passes with \texttt{torch.mps.synchronize()}, run A checkpoint:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{l r}
+\toprule
+Latency per image (MPS, float32) & \textbf{4.57 ms} \\
+Throughput equivalent & $\approx$ 219 img/s \\
+Server budget (project plan example) & 18 ms --- comfortably met \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{MPS performance pitfall (important for the team)}
+
+The first training attempts ran $\sim$25$\times$ slower (14+ min/epoch instead
+of 34--112 s). Diagnosis via \texttt{sample(1)}: $\sim$80\% of main-thread time
+in \texttt{MPSStream::commitAndWait} behind \texttt{.item()}. Two independent
+causes, both fixed:
+
+\begin{enumerate}
+  \item \textbf{Background QoS throttling.} Launching with \texttt{nohup \&}
+  from an interactive zsh applies \texttt{BG\_NICE}; macOS then assigns the
+  process a Background QoS class and deprioritises its Metal command queues on
+  the GPU scheduler. Fix: run in foreground / \texttt{screen}, or raise QoS
+  explicitly before torch initialises MPS:
+\begin{lstlisting}[style=cmd]
+import ctypes
+ctypes.CDLL("libc.dylib").pthread_set_qos_class_self_np(0x21, 0)  # USER_INTERACTIVE
+\end{lstlisting}
+  \item \textbf{Per-batch GPU flushes.} Calling \texttt{.item()} twice per batch
+  forces a full MPS commit-and-wait ($\sim$1{,}188 pipeline flushes per epoch).
+  Fix: accumulate metrics in on-device tensors, sync once per epoch.
+\end{enumerate}
+
+Also measured on M5 Pro / torch 2.15: \texttt{channels\_last} is \emph{slower}
+for this model (413 vs 166 ms/batch full fine-tune) --- keep plain NCHW.
+
+\section{Comparison (field yardstick; to be filled as teammates finish)}
+
+In-domain (lab $\rightarrow$ lab) accuracy is \emph{not} a comparison metric:
+on PlantVillage it saturates near 100\% for any modern backbone, so it cannot
+discriminate between models and rewards overfitting to lab artifacts. The
+shared yardstick is the field set above; each member's in-domain numbers live
+in their local appendix only.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+ & \textbf{MobileNetV3-L} & \textbf{EfficientNet-B0} & \textbf{EfficientNet-B0} \\
+ & MPS --- Untung (M5 Pro) & MPS --- Mustafa (M1 Pro) & CUDA --- Sebastien \\
+\midrule
+Field top-1 (PlantDoc) & 25.04\% [23.40--26.75] & --- & --- \\
+Field top-5 & 54.94\% & --- & --- \\
+Field macro F1 (28 classes) & 0.2225 & --- & --- \\
+Crop correct & 48.06\% & --- & --- \\
+Healthy vs diseased & 77.45\% & --- & --- \\
+Parameters & 4.25 M & $\sim$5.3 M & $\sim$5.3 M \\
+Checkpoint size & 16.4 MB & --- & --- \\
+Training time (lab) & 18.1 min & --- & --- \\
+Inference (batch 1) & 4.57 ms & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Artifacts and reproduction}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\texttt{untung/ml/} & pipeline code (config, prepare\_data, dataset, model, train, evaluate, evaluate\_field, check\_overlap) \\
+\texttt{untung/ml/splits/} & fixed lab split lists + meta (committed) \\
+\texttt{untung/ml/field\_mapping.json} & PlantDoc $\rightarrow$ PlantVillage class map (28 classes) \\
+\texttt{untung/results/*lab\_mobilenetv3\_mps/} & field artifacts: report, results, confusion, predictions \\
+\texttt{untung/results/field\_A\_vs\_B\_mcnemar.json} & paired McNemar test, runs A vs B \\
+\texttt{untung/results/field\_overlap.json/.jpg} & leakage check: candidates + top pairs \\
+\texttt{untung/report/experiment\_log\_lab\_appendix.pdf} & \emph{local only}: in-domain (lab $\rightarrow$ lab) numbers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[style=cmd]
+# reproduce (from untung/ml/, venv at repo root)
+../../.venv/bin/python prepare_data.py   # regenerate split (seed 42)
+../../.venv/bin/python train.py --smoke  # 500-image bug check
+../../.venv/bin/python train.py          # run A: 70% lab (~18 min on M5 Pro)
+../../.venv/bin/python train.py --full-lab --run-name fulllab_mobilenetv3_mps  # run B
+../../.venv/bin/python evaluate_field.py --checkpoint ../runs/<run>/best.pt    # PlantDoc
+../../.venv/bin/python check_overlap.py  # lab/field leakage check (~11 s)
+\end{lstlisting}
+
+Run metadata: seed 42, batch 64, torch 2.15.0. Run A finished
+2026-11-11T09:08:18Z (1{,}086 s), run B 2026-11-11T09:45:28Z (1{,}892 s).
+
+\end{document}

@@ -1,0 +1,61 @@
+{
+  "field_subset": "test",
+  "field_train": "mix",
+  "field_val_acc_at_save": 0.7548209428787231,
+  "checkpoint": "../runs/mix_synth_28/best.pt",
+  "model": "mobilenet_v3_large",
+  "train_data": "PlantVillage train split (70%) + online synthetic backgrounds (p=0.5) + PlantDoc train split (1958 imgs x4/epoch)",
+  "recipe": "synth",
+  "selection": "PlantDoc val acc",
+  "wise_alpha": null,
+  "tta": true,
+  "field_skipped_unreadable": 0,
+  "field_images": 236,
+  "field_classes": 27,
+  "top1_accuracy": 0.6525,
+  "top1_correct": 154,
+  "top1_ci95_wilson": [
+    0.5898,
+    0.7104
+  ],
+  "top3_accuracy": 0.9025,
+  "top5_accuracy": 0.9407,
+  "macro_f1_field_classes": 0.6435,
+  "weighted_f1_field_classes": 0.6535,
+  "restricted_28way_accuracy": 0.6525,
+  "crop_accuracy": 0.8475,
+  "healthy_vs_diseased_accuracy": 0.9449,
+  "plantdoc_official_test_top1": 0.6525,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.6649,
+  "mean_conf_wrong": 0.4394,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.5,
+  "accuracy_at_threshold": 0.8305,
+  "wrong_but_confident": 20,
+  "most_predicted_classes": [
+    [
+      "Tomato___Septoria_leaf_spot",
+      17
+    ],
+    [
+      "Grape___healthy",
+      14
+    ],
+    [
+      "Tomato___Late_blight",
+      13
+    ],
+    [
+      "Apple___healthy",
+      12
+    ],
+    [
+      "Tomato___Leaf_Mold",
+      11
+    ]
+  ],
+  "lab_val_acc_at_save": 0.9912840723991394,
+  "synth_val_acc_at_save": 0.9732384085655212
+}

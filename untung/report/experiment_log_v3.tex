@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=1.5em
+
+\lstdefinestyle{cmd}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray!50},
+  backgroundcolor=\color{gray!5},
+}
+
+\graphicspath{{./}{../results/log3/figures/}}
+
+\title{\textbf{LeafScan --- Experiment Log 3}\\[4pt]
+\large Training with field data: PlantVillage + PlantDoc \texttt{train/},
+tested on the official PlantDoc \texttt{test/} split}
+\author{Untung Tanujaya \quad (Member A: Data and Training)}
+\date{November 25, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Putting PlantDoc \texttt{train/} into training lifts accuracy on
+the official PlantDoc \texttt{test/} split (236 field photos) from
+41.5\% (Log 2 final, lab data only) to 64--70\%. The final model, chosen by a
+rule fixed before testing (highest PlantDoc-val accuracy, plus flip TTA), is
+\textbf{PlantVillage with synthetic backgrounds + PlantDoc train, with TTA:
+65.2\% top-1 [95\% CI 59.0, 71.0], top-5 94.1\%, macro F1 0.643},
+$+23.7$\,pp over the Log 2 final model on the same images ($p_{\mathrm{Holm}}
+< 10^{-4}$). The three field-trained runs cannot be told apart on this test
+set. PlantDoc only scored highest (70.3\% with TTA), but the gap between the
+two recipes is not significant (final recipe minus PlantDoc only, without
+TTA: $-4.7$\,pp [$-10.6$, $+1.3$], $p_{\mathrm{Holm}} = 0.53$), and
+validation ranked the runs in the opposite order. Synthetic backgrounds, the main gain of Log 2, add nothing measurable
+once real field photos are in training ($-2.1$\,pp, $p = 0.75$). The
+test set is small (about 9 images per class), and 10 of its images carry a
+different label in \texttt{train/}. A larger, cross-validated field
+evaluation is needed to rank the three recipes.
+\end{abstract}
+
+\section{What changed}
+
+Logs 1 and 2 kept PlantDoc, a set of field photos (GitHub:
+\nolinkurl{pratikkayal/PlantDoc-Dataset}), strictly as test data and
+measured \emph{lab $\rightarrow$ field} generalisation. On request, this log
+changes the protocol: \textbf{PlantDoc \texttt{train/} becomes training
+data}, and the official PlantDoc \texttt{test/} split (236 images) is the
+test set. The model (MobileNetV3-Large, 4.25\,M parameters), the device (MPS)
+and the class space (38 PlantVillage classes, PlantDoc folders mapped by
+\texttt{ml/field\_mapping.json}) are unchanged.
+
+\paragraph{Consequence for comparisons} The question is now ``how good is
+the model on field photos when field photos are in training'', not ``how
+well does lab training transfer''. Log 1--2 numbers on all 2{,}572 PlantDoc
+images cannot be compared with this log; instead, the Log 1--2 models are
+re-scored on the same 236 test images (their saved predictions, no
+re-training), so every row below is a paired comparison on identical images.
+
+\paragraph{The Log 2 state is preserved} Before anything changed, the whole
+\texttt{untung/} folder (code, checkpoints, results, report) was copied to
+the local folder \nolinkurl{backup/2026-11-23_lab-only/} (not in git, too
+large). Running \texttt{zsh} \nolinkurl{backup/2026-11-23_lab-only/restore.sh} restores it
+without retraining. The
+new runs write only to new folders; nothing of Log 2 was overwritten, and the
+code changes are opt-in flags whose defaults reproduce Log 2.
+
+\section{Data and leakage control}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r l}
+\toprule
+\textbf{Split} & \textbf{Images} & \textbf{Use} \\
+\midrule
+PlantVillage train (70\%) & 38{,}013 & training (as in Logs 1--2) \\
+PlantDoc \texttt{train/} $\rightarrow$ train & 1{,}958 & training, repeated $4\times$ per epoch \\
+PlantDoc \texttt{train/} $\rightarrow$ val & 363 & model selection (best epoch) \\
+PlantDoc \texttt{train/} removed & 15 & exact duplicates of test images \\
+PlantDoc \texttt{test/} & 236 & \textbf{test, used once per model} \\
+\bottomrule
+\end{tabular}
+\caption{Splits (\texttt{ml/field\_splits.py}, seed 42, stratified by class;
+lists saved in \texttt{ml/splits/plantdoc\_*.txt}).}
+\end{table}
+
+\paragraph{Train/test duplicates} The near-duplicate check of Log 1
+(64-bit dHash, Hamming $\leq 6$, confirmed by pixel correlation $\geq 0.95$)
+was run between PlantDoc \texttt{train/} and \texttt{test/}: \textbf{15 test
+images also appear in \texttt{train/}}, all byte-identical in content
+(Hamming 0, correlation 1.0). They were removed from training; the official
+test set was left intact. Many of these pairs carry \emph{different} labels
+in the two folders (e.g.\ the same photo is ``Corn gray leaf spot'' in
+\texttt{train/} and ``Corn leaf blight'' in \texttt{test/}; ``Potato early
+blight'' vs ``late blight''), so the PlantDoc test labels themselves contain
+noise; no model can be right on both copies.
+
+\paragraph{Duplicates inside \texttt{train/}} 55 confirmed duplicate pairs
+were grouped (union-find), and each group was kept on one side of the
+train/val split so that validation accuracy is not inflated.
+
+\section{Runs}
+
+All runs: MobileNetV3-Large (ImageNet-1K V2), 3 frozen + 25 fine-tuning
+epochs, AdamW ($10^{-3}$ head, $10^{-4}$ fine-tune, cosine), label smoothing
+0.1, batch 64, seed 42, A1 augmentation + A2 MixUp/CutMix (Log 2) on every
+training image, \textbf{checkpoint = best PlantDoc-val epoch}. PlantDoc
+training images are repeated four times per epoch ($\approx$17\% of the
+images seen in the mixed runs); they are never composited (they already have
+real backgrounds).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Run} & \textbf{Training data} & \textbf{Question} \\
+\midrule
+\texttt{pdonly\_28} & PlantDoc train only & How far does field data alone go? \\
+\texttt{mix\_field\_28} & PlantVillage + PlantDoc train & Does lab data still add to field data? \\
+\texttt{mix\_synth\_28} & PlantVillage with synthetic backgrounds (B, Log 2) + PlantDoc train & Do synthetic backgrounds still help once real field data is in training? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Final model, rule fixed in advance} Among these three, the run
+with the highest PlantDoc-\emph{val} accuracy, evaluated with flip TTA (as in
+Log 2). The test set selects nothing.
+
+\section{Results on the PlantDoc test split (n = 236)}
+
+Every model below is scored on the same 236 images, each scored once. The two lab-only
+rows are the saved Log 1--2 predictions restricted to these images. Off-field
+= predictions of a PlantVillage class that PlantDoc does not contain. PD val
+= accuracy on the 363-image PlantDoc validation split at the selected epoch,
+which is the selection criterion.
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{../results/log3/table_main.tex}}
+\caption{Top-1 with Wilson 95\% CI; $\Delta$ against the Log 2 final model
+with paired bootstrap CI; $p$ from exact McNemar tests, Holm-corrected. Bold
+row = final model under the rule of Section~3.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{test_top1.png}
+\caption{Test top-1. Grey bars: lab-only models from Logs 1--2. Blue bars:
+models trained with PlantDoc \texttt{train/}. The darker bar is the final
+model.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{../results/log3/table_contrasts.tex}}
+\caption{Paired contrasts, fixed before testing (MS = lab + synthetic
+backgrounds + PlantDoc, MF = lab + PlantDoc, PD = PlantDoc only, V3+E = Log 2
+final). ``Only old / new'' = images that only the first / only the second
+model gets right. $p$: exact McNemar, Holm over the four contrasts.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{training_curves_log3.png}
+\caption{Training curves. The dotted line marks the end of the frozen-backbone stage. PlantDoc
+val (blue) plateaus at about 70--76\% after about 10 epochs in all three runs. The
+synthetic-field val (orange; PlantVillage leaves on real backgrounds, Log 2)
+shows the reverse domain gap: the PlantDoc-only model reaches only 24\% on
+it.}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{1. Field data in training is the dominant factor} All three
+field-trained runs beat the Log 2 final model by 22--29\,pp. For the final
+recipe, 67 test images are newly right and 14 newly wrong. The off-field
+predictions of Log 2 (9.3\% of images assigned to a crop or class that
+PlantDoc does not contain) disappear (0--0.4\%), and the healthy/diseased
+call is right 94--96\% of the time. No recipe change in Log 2 came close to
+this effect. Real field images with labels are worth far more than any lab-side
+trick tested so far.
+
+\paragraph{2. The three field-trained recipes are statistically tied}
+Validation ranks them MS (75.5\%) $>$ MF (73.8\%) $>$ PD (73.0\%). The test
+ranks them in reverse: PD (68.6\%) $>$ MF (66.1\%) $>$ MS (64.0\%). Both
+spreads are within about 1.5 standard errors (SE $\approx$ 2.3\,pp on 363
+validation images, $\approx$ 3.1\,pp on 236 test images), and no contrast
+between them is significant. The rule fixed in advance selects MS + TTA.
+Switching to PlantDoc-only after seeing the test result would be
+selection on the test set, so the final model stays MS + TTA. It is
+reported with the caveat that the 4.7\,pp test gap in favour of PlantDoc
+only could be real. A part of the val/test disagreement may also come from
+\texttt{train/} and \texttt{test/} not being identically labelled (next
+paragraph).
+
+\paragraph{3. Test labels are noisy} Of the 15 test images that also appear
+in \texttt{train/}, 10 carry a different label there: Potato early $\leftrightarrow$
+late blight (4), Corn gray leaf spot $\leftrightarrow$ leaf blight (3), Tomato
+$\leftrightarrow$ Potato blight (2), Tomato Septoria $\leftrightarrow$
+bacterial spot (1). That is 4.2\% of the test set where PlantDoc contradicts
+itself. The final model is right on 5 of the 15. The weakest classes are
+the same lesion types: for the final model, Tomato mosaic virus (F1 0.17,
+10 images), Tomato bacterial spot (0.22, 9), Tomato leaf mold (0.24, 6),
+Potato late blight (0.38, 8) and Tomato early blight (0.44, 9). Tomato
+bacterial spot and Potato late blight are among the weakest classes in all
+three runs. With 6--10 images per class, per-class F1 on this split moves
+by about 0.1 per image.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{test_confusion_final.png}
+\caption{Confusion matrix of the final model on the test split (rows: true
+class; columns: predicted class over all 38 PlantVillage classes).}
+\end{figure}
+
+\paragraph{4. Synthetic backgrounds no longer pay off} In Log 2, synthetic
+backgrounds were the one intervention that mattered ($+11$\,pp lab
+$\rightarrow$ field). With real field photos in training they add nothing
+measurable (MS vs MF: $-2.1$\,pp [$-6.8$, $+2.5$]) and cost 8\% more training
+time. MF reaches 79\% on the synthetic-field val without ever seeing a
+composite, because the PlantDoc images already teach background invariance.
+Synthetic compositing remains the right tool only when no labelled field
+data exist, e.g.\ for crops or diseases that PlantDoc does not cover.
+
+\paragraph{5. TTA} Flip TTA adds $+1.3$ to $+1.7$\,pp to each of the three
+runs. The direction is consistent, but no single gain is significant (MS:
+$+1.3$\,pp [$-0.4$, $+3.4$]). Its cost was measured in Log 2 (5.2 $\rightarrow$
+6.0\,ms per image on MPS). The architecture is unchanged, so latency is the
+same for every model in this log.
+
+\paragraph{6. Cost} Training on MPS took 20\,min (PD, 7{,}832 images per
+epoch), 60\,min (MF) and 65\,min (MS, 45{,}845 images per epoch each), for 28
+epochs. Selected epochs: 23, 13 and 20.
+
+\paragraph{Limitations} (i) One seed per recipe. (ii) $n = 236$ gives
+95\% CIs of about $\pm 6$\,pp, which is too wide to rank recipes that differ
+by 2--5\,pp. (iii) The protocol is now PlantDoc $\rightarrow$ PlantDoc. The
+numbers measure in-dataset field accuracy, not transfer to new photo sources.
+PlantDoc images were collected by web search, and train and test images can
+share sources beyond the 15 exact duplicates removed, so accuracy on photos
+taken by app users may be lower. (iv) The test labels contain the conflicts
+listed above.
+
+\paragraph{Recommendations}
+\begin{enumerate}[nosep]
+\item Train any model that is deployed with PlantDoc \texttt{train/} in the
+training set. This is the only result of this log that is unambiguous.
+\item To rank PD, MF and MS, run a grouped 5-fold cross-validation over all
+2{,}557 deduplicated PlantDoc images (about 2{,}500 test predictions instead
+of 236) with 2--3 seeds. Cost per seed: about 10 MPS-hours for the two
+mixed recipes (5 folds $\times$ $\approx$1\,h) plus 2 hours for PlantDoc only.
+\item Build a small test set of photos taken the way app users will take
+them (phone, own plants, labelled by the team). That is the distribution
+that matters, and no current number measures it.
+\item The deliverable \texttt{weights/best.pt} has \emph{not} been replaced.
+The final Log 3 checkpoint is \texttt{runs/mix\_synth\_28/best.pt} (local,
+16\,MB). Replacing the handover weights is a team decision.
+\end{enumerate}
+
+\section{Switching back to Log 2 and reproduction}
+
+\begin{lstlisting}[style=cmd]
+# back to the lab-only state of Log 2 (no retraining):
+zsh backup/2026-11-23_lab-only/restore.sh
+
+# Log 3 (from untung/ml/):
+python field_splits.py                      # dedup + PlantDoc train/val/test lists
+export FIELD_SUBSET=test NO_WISE=1          # score test/ only, skip WiSE-FT
+./run_experiment.sh pdonly_28   --recipe field --field-train only \
+    --freeze-epochs 3 --finetune-epochs 25
+./run_experiment.sh mix_field_28 --recipe field --field-train mix \
+    --freeze-epochs 3 --finetune-epochs 25
+./run_experiment.sh mix_synth_28 --recipe synth --field-train mix \
+    --freeze-epochs 3 --finetune-epochs 25
+python compare_log3.py                      # tables, figures, statistics
+\end{lstlisting}
+
+\end{document}

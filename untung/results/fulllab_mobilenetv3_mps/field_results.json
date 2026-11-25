@@ -2,8 +2,12 @@
   "checkpoint": "../runs/fulllab_mobilenetv3_mps/best.pt",
   "model": "mobilenet_v3_large",
   "train_data": "full PlantVillage (100%)",
-  "field_images": 2572,
+  "recipe": "baseline",
+  "selection": "last epoch",
+  "wise_alpha": null,
+  "tta": false,
   "field_skipped_unreadable": 0,
+  "field_images": 2572,
   "field_classes": 28,
   "top1_accuracy": 0.2543,
   "top1_correct": 654,
@@ -14,6 +18,7 @@
   "top3_accuracy": 0.4452,
   "top5_accuracy": 0.5389,
   "macro_f1_field_classes": 0.2255,
+  "weighted_f1_field_classes": 0.2497,
   "restricted_28way_accuracy": 0.2842,
   "crop_accuracy": 0.4728,
   "healthy_vs_diseased_accuracy": 0.7897,
@@ -48,5 +53,6 @@
       162
     ]
   ],
-  "lab_val_acc_at_save": null
+  "lab_val_acc_at_save": null,
+  "synth_val_acc_at_save": null
 }

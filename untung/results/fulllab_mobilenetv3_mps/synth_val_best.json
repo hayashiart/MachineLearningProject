@@ -1,0 +1,4 @@
+{
+  "checkpoint": "../runs/fulllab_mobilenetv3_mps/best.pt",
+  "synth_val_acc": 0.6223
+}

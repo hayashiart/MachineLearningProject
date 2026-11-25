@@ -1,0 +1,516 @@
+{
+  "final_variant": "V3+E",
+  "variants": [
+    {
+      "key": "A",
+      "label": "Baseline A",
+      "desc": "Nov 11 recipe, 70% lab, 12 ep",
+      "run": "lab_mobilenetv3_mps",
+      "tag": "",
+      "top1": 0.2504,
+      "ci95": [
+        0.234,
+        0.2675
+      ],
+      "top3": 0.4471,
+      "top5": 0.5494,
+      "macro_f1": 0.2225,
+      "weighted_f1": 0.2538,
+      "restricted_28": 0.2827,
+      "crop": 0.4806,
+      "healthy_vs_diseased": 0.7745,
+      "plantdoc_test": 0.3178,
+      "conf_correct": 0.4588,
+      "conf_wrong": 0.3062,
+      "coverage_at_0.6": 0.1419,
+      "acc_at_0.6": 0.5288,
+      "pred_to_lab_only_classes": 0.2418,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          534
+        ],
+        [
+          "Strawberry___Leaf_scorch",
+          421
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          191
+        ]
+      ],
+      "synth_val": 0.5933,
+      "wise_alpha": null,
+      "train_minutes": 18.1,
+      "epochs": 12
+    },
+    {
+      "key": "A+TTA",
+      "label": "Baseline A + TTA",
+      "desc": "flip TTA only",
+      "run": "lab_mobilenetv3_mps",
+      "tag": "tta",
+      "top1": 0.2496,
+      "ci95": [
+        0.2333,
+        0.2667
+      ],
+      "top3": 0.4479,
+      "top5": 0.556,
+      "macro_f1": 0.2218,
+      "weighted_f1": 0.2528,
+      "restricted_28": 0.2788,
+      "crop": 0.4806,
+      "healthy_vs_diseased": 0.7729,
+      "plantdoc_test": 0.3263,
+      "conf_correct": 0.458,
+      "conf_wrong": 0.305,
+      "coverage_at_0.6": 0.1404,
+      "acc_at_0.6": 0.5319,
+      "pred_to_lab_only_classes": 0.243,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          539
+        ],
+        [
+          "Strawberry___Leaf_scorch",
+          427
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          192
+        ]
+      ],
+      "synth_val": null,
+      "wise_alpha": null,
+      "train_minutes": 18.1,
+      "epochs": 12,
+      "diff_vs_A": -0.0008,
+      "diff_vs_A_ci95": [
+        -0.0058,
+        0.0043
+      ],
+      "mcnemar_only_A": 23,
+      "mcnemar_only_this": 21,
+      "mcnemar_p": 0.880395821280672,
+      "mcnemar_p_holm": 1.0
+    },
+    {
+      "key": "B",
+      "label": "Baseline B",
+      "desc": "Nov 11 recipe, 100% lab, 12 ep",
+      "run": "fulllab_mobilenetv3_mps",
+      "tag": "",
+      "top1": 0.2543,
+      "ci95": [
+        0.2378,
+        0.2715
+      ],
+      "top3": 0.4452,
+      "top5": 0.5389,
+      "macro_f1": 0.2255,
+      "weighted_f1": 0.2497,
+      "restricted_28": 0.2842,
+      "crop": 0.4728,
+      "healthy_vs_diseased": 0.7897,
+      "plantdoc_test": 0.3305,
+      "conf_correct": 0.4884,
+      "conf_wrong": 0.3132,
+      "coverage_at_0.6": 0.1594,
+      "acc_at_0.6": 0.5341,
+      "pred_to_lab_only_classes": 0.1995,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          389
+        ],
+        [
+          "Strawberry___Leaf_scorch",
+          319
+        ],
+        [
+          "Pepper,_bell___healthy",
+          300
+        ]
+      ],
+      "synth_val": null,
+      "wise_alpha": null,
+      "train_minutes": 31.5,
+      "epochs": 12,
+      "diff_vs_A": 0.0039,
+      "diff_vs_A_ci95": [
+        -0.0074,
+        0.0152
+      ],
+      "mcnemar_only_A": 104,
+      "mcnemar_only_this": 114,
+      "mcnemar_p": 0.5422534273379724,
+      "mcnemar_p_holm": 1.0
+    },
+    {
+      "key": "V1",
+      "label": "V1  A1+A2",
+      "desc": "field aug + MixUp/CutMix, 28 ep",
+      "run": "lab_field_28",
+      "tag": "",
+      "top1": 0.2632,
+      "ci95": [
+        0.2466,
+        0.2806
+      ],
+      "top3": 0.4557,
+      "top5": 0.5521,
+      "macro_f1": 0.2441,
+      "weighted_f1": 0.264,
+      "restricted_28": 0.299,
+      "crop": 0.5253,
+      "healthy_vs_diseased": 0.7842,
+      "plantdoc_test": 0.3475,
+      "conf_correct": 0.5017,
+      "conf_wrong": 0.3781,
+      "coverage_at_0.6": 0.2026,
+      "acc_at_0.6": 0.4568,
+      "pred_to_lab_only_classes": 0.222,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          349
+        ],
+        [
+          "Strawberry___Leaf_scorch",
+          323
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          243
+        ]
+      ],
+      "synth_val": 0.7433096170425415,
+      "wise_alpha": null,
+      "train_minutes": 62.1,
+      "epochs": 28,
+      "diff_vs_A": 0.0128,
+      "diff_vs_A_ci95": [
+        -0.0016,
+        0.0268
+      ],
+      "mcnemar_only_A": 163,
+      "mcnemar_only_this": 196,
+      "mcnemar_p": 0.09110019846488392,
+      "mcnemar_p_holm": 0.27330059539465174
+    },
+    {
+      "key": "V1+E",
+      "label": "V1 + WiSE + TTA",
+      "desc": "V1, WiSE-FT + flip TTA",
+      "run": "lab_field_28",
+      "tag": "wise_tta",
+      "top1": 0.2675,
+      "ci95": [
+        0.2507,
+        0.2849
+      ],
+      "top3": 0.4631,
+      "top5": 0.5704,
+      "macro_f1": 0.2452,
+      "weighted_f1": 0.2661,
+      "restricted_28": 0.3052,
+      "crop": 0.5295,
+      "healthy_vs_diseased": 0.7846,
+      "plantdoc_test": 0.3432,
+      "conf_correct": 0.52,
+      "conf_wrong": 0.3922,
+      "coverage_at_0.6": 0.2259,
+      "acc_at_0.6": 0.4492,
+      "pred_to_lab_only_classes": 0.2181,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          349
+        ],
+        [
+          "Strawberry___Leaf_scorch",
+          320
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          241
+        ]
+      ],
+      "synth_val": null,
+      "wise_alpha": 0.9,
+      "train_minutes": 62.1,
+      "epochs": 28,
+      "diff_vs_A": 0.0171,
+      "diff_vs_A_ci95": [
+        0.0027,
+        0.0315
+      ],
+      "mcnemar_only_A": 156,
+      "mcnemar_only_this": 200,
+      "mcnemar_p": 0.022534052112493937,
+      "mcnemar_p_holm": 0.09013620844997575
+    },
+    {
+      "key": "V3",
+      "label": "V3  A1+A2+B",
+      "desc": "+ synthetic backgrounds, 28 ep",
+      "run": "lab_synth_28",
+      "tag": "",
+      "top1": 0.3628,
+      "ci95": [
+        0.3444,
+        0.3815
+      ],
+      "top3": 0.6085,
+      "top5": 0.694,
+      "macro_f1": 0.3313,
+      "weighted_f1": 0.3638,
+      "restricted_28": 0.3911,
+      "crop": 0.5964,
+      "healthy_vs_diseased": 0.8441,
+      "plantdoc_test": 0.4153,
+      "conf_correct": 0.5639,
+      "conf_wrong": 0.4051,
+      "coverage_at_0.6": 0.2943,
+      "acc_at_0.6": 0.5746,
+      "pred_to_lab_only_classes": 0.1279,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          315
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          163
+        ],
+        [
+          "Tomato___Septoria_leaf_spot",
+          149
+        ]
+      ],
+      "synth_val": 0.9790080785751343,
+      "wise_alpha": null,
+      "train_minutes": 53.0,
+      "epochs": 28,
+      "diff_vs_A": 0.1124,
+      "diff_vs_A_ci95": [
+        0.0941,
+        0.131
+      ],
+      "mcnemar_only_A": 164,
+      "mcnemar_only_this": 453,
+      "mcnemar_p": 3.009262725309408e-32,
+      "mcnemar_p_holm": 1.504631362654704e-31
+    },
+    {
+      "key": "V3+E",
+      "label": "V3 + WiSE + TTA",
+      "desc": "final pipeline (fixed a priori)",
+      "run": "lab_synth_28",
+      "tag": "wise_tta",
+      "top1": 0.3709,
+      "ci95": [
+        0.3525,
+        0.3898
+      ],
+      "top3": 0.6155,
+      "top5": 0.6928,
+      "macro_f1": 0.3408,
+      "weighted_f1": 0.3733,
+      "restricted_28": 0.397,
+      "crop": 0.6065,
+      "healthy_vs_diseased": 0.8456,
+      "plantdoc_test": 0.4153,
+      "conf_correct": 0.5551,
+      "conf_wrong": 0.4021,
+      "coverage_at_0.6": 0.2869,
+      "acc_at_0.6": 0.5949,
+      "pred_to_lab_only_classes": 0.1264,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          318
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          162
+        ],
+        [
+          "Corn_(maize)___Northern_Leaf_Blight",
+          157
+        ]
+      ],
+      "synth_val": null,
+      "wise_alpha": 1.0,
+      "train_minutes": 53.0,
+      "epochs": 28,
+      "diff_vs_A": 0.1205,
+      "diff_vs_A_ci95": [
+        0.1023,
+        0.1388
+      ],
+      "mcnemar_only_A": 156,
+      "mcnemar_only_this": 466,
+      "mcnemar_p": 8.813624840689127e-37,
+      "mcnemar_p_holm": 6.169537388482389e-36
+    },
+    {
+      "key": "V4",
+      "label": "V4  two-stage",
+      "desc": "V3+E + leaf-crop stage",
+      "run": "lab_synth_28",
+      "tag": "twostage",
+      "top1": 0.3639,
+      "ci95": [
+        0.3455,
+        0.3827
+      ],
+      "top3": 0.603,
+      "top5": 0.6921,
+      "macro_f1": 0.3302,
+      "weighted_f1": 0.3629,
+      "restricted_28": 0.3904,
+      "crop": 0.5984,
+      "healthy_vs_diseased": 0.848,
+      "plantdoc_test": 0.3941,
+      "conf_correct": 0.5729,
+      "conf_wrong": 0.4057,
+      "coverage_at_0.6": 0.2986,
+      "acc_at_0.6": 0.5846,
+      "pred_to_lab_only_classes": 0.1209,
+      "most_predicted": [
+        [
+          "Tomato___Late_blight",
+          281
+        ],
+        [
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          162
+        ],
+        [
+          "Corn_(maize)___Northern_Leaf_Blight",
+          152
+        ]
+      ],
+      "synth_val": null,
+      "wise_alpha": 1.0,
+      "train_minutes": 53.0,
+      "epochs": 28,
+      "diff_vs_A": 0.1135,
+      "diff_vs_A_ci95": [
+        0.0949,
+        0.1322
+      ],
+      "mcnemar_only_A": 167,
+      "mcnemar_only_this": 459,
+      "mcnemar_p": 1.9841223825284726e-32,
+      "mcnemar_p_holm": 1.1904734295170836e-31
+    }
+  ],
+  "tests": {
+    "incremental": [
+      {
+        "new": "V1",
+        "old": "A",
+        "what": "A1+A2 + longer schedule (28 vs 12 ep)",
+        "diff": 0.0128,
+        "ci95": [
+          -0.0016,
+          0.0268
+        ],
+        "only_old": 163,
+        "only_new": 196,
+        "p": 0.09110019846488392,
+        "p_holm": 0.18220039692976783
+      },
+      {
+        "new": "V3",
+        "old": "V1",
+        "what": "B: synthetic backgrounds",
+        "diff": 0.0995,
+        "ci95": [
+          0.082,
+          0.117
+        ],
+        "only_old": 145,
+        "only_new": 401,
+        "p": 9.259401933842482e-29,
+        "p_holm": 3.703760773536993e-28
+      },
+      {
+        "new": "V3+E",
+        "old": "V3",
+        "what": "E: WiSE-FT + TTA (inference only)",
+        "diff": 0.0082,
+        "ci95": [
+          0.0012,
+          0.0152
+        ],
+        "only_old": 32,
+        "only_new": 53,
+        "p": 0.029456361785778883,
+        "p_holm": 0.08836908535733665
+      },
+      {
+        "new": "V4",
+        "old": "V3+E",
+        "what": "D: two-stage leaf crop",
+        "diff": -0.007,
+        "ci95": [
+          -0.0183,
+          0.0043
+        ],
+        "only_old": 118,
+        "only_new": 100,
+        "p": 0.24951574528641382,
+        "p_holm": 0.24951574528641382
+      }
+    ],
+    "cochran_q": {
+      "variants": [
+        "A",
+        "V1",
+        "V3",
+        "V3+E"
+      ],
+      "Q": 349.26,
+      "df": 3,
+      "p": 2.1558440058431055e-75
+    },
+    "friedman_per_class_f1": {
+      "variants": [
+        "A",
+        "V1",
+        "V3",
+        "V3+E"
+      ],
+      "blocks": 28,
+      "chi2": 36.71,
+      "p": 5.2997355596825965e-08,
+      "mean_rank": {
+        "A": 3.339,
+        "V1": 3.054,
+        "V3": 1.982,
+        "V3+E": 1.625
+      },
+      "nemenyi_cd_0.05": 0.886
+    }
+  },
+  "identical_predictions": [
+    {
+      "kept": "V3",
+      "identical": [
+        "V3+WiSE"
+      ]
+    },
+    {
+      "kept": "V3+E",
+      "identical": [
+        "V3+TTA"
+      ]
+    }
+  ],
+  "field_images": 2572
+}

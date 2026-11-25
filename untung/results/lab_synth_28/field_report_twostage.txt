@@ -1,0 +1,69 @@
+checkpoint: ../runs/lab_synth_28/wise.pt
+segmenter: /Users/tanujaya/Desktop/Hagongda/deep-learning-image/experiment/MachineLearningProject/untung/runs/leafseg/seg.pt
+segmenter_val_fg_iou_synthetic: 0.9686179757118225
+model: mobilenet_v3_large
+train_data: PlantVillage train split (70%) + online synthetic backgrounds (p=0.5)
+recipe: synth
+selection: synthetic-field val acc + WiSE-FT alpha on synthetic-field val
+wise_alpha: 1.0
+tta: True
+two_stage: {'threshold': 0.5, 'margin': 0.1, 'min_area': 0.03, 'fallback_full_image': 52, 'mean_crop_area_fraction': 0.7598, 'crops_below_half_image': 497}
+field_images: 2572
+field_classes: 28
+top1_accuracy: 0.3639
+top1_correct: 936
+top1_ci95_wilson: [0.3455, 0.3827]
+top3_accuracy: 0.603
+top5_accuracy: 0.6921
+macro_f1_field_classes: 0.3302
+weighted_f1_field_classes: 0.3629
+restricted_28way_accuracy: 0.3904
+crop_accuracy: 0.5984
+healthy_vs_diseased_accuracy: 0.848
+plantdoc_official_test_top1: 0.3941
+plantdoc_official_test_n: 236
+chance_top1_38way: 0.0263
+mean_conf_correct: 0.5729
+mean_conf_wrong: 0.4057
+conf_threshold: 0.6
+coverage_at_threshold: 0.2986
+accuracy_at_threshold: 0.5846
+wrong_but_confident: 319
+most_predicted_classes: [('Tomato___Late_blight', 281), ('Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot', 162), ('Corn_(maize)___Northern_Leaf_Blight', 152), ('Tomato___Septoria_leaf_spot', 148), ('Tomato___Early_blight', 139)]
+lab_val_acc_at_save: 0.9924
+synth_val_acc_at_save: 0.979
+
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab     0.7037    0.2043    0.3167        93
+                          Apple___Cedar_apple_rust     0.4483    0.1477    0.2222        88
+                                   Apple___healthy     0.5161    0.1758    0.2623        91
+                               Blueberry___healthy     0.2424    0.2087    0.2243       115
+                 Cherry_(including_sour)___healthy     0.0902    0.1930    0.1229        57
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     0.2654    0.6324    0.3739        68
+                       Corn_(maize)___Common_rust_     0.3696    0.1466    0.2099       116
+               Corn_(maize)___Northern_Leaf_Blight     0.7105    0.5654    0.6297       191
+                                 Grape___Black_rot     0.4219    0.4219    0.4219        64
+                                   Grape___healthy     0.7222    0.5652    0.6341        69
+                                   Peach___healthy     0.0000    0.0000    0.0000       111
+                     Pepper,_bell___Bacterial_spot     0.4512    0.5211    0.4837        71
+                            Pepper,_bell___healthy     0.4321    0.5738    0.4930        61
+                             Potato___Early_blight     0.2609    0.2586    0.2597       116
+                              Potato___Late_blight     0.3800    0.3619    0.3707       105
+                               Raspberry___healthy     0.6475    0.6639    0.6556       119
+                                 Soybean___healthy     0.3871    0.1846    0.2500        65
+                           Squash___Powdery_mildew     0.7540    0.7308    0.7422       130
+                              Strawberry___healthy     0.6832    0.7188    0.7005        96
+                           Tomato___Bacterial_spot     0.1515    0.0455    0.0699       110
+                             Tomato___Early_blight     0.2806    0.4432    0.3436        88
+                              Tomato___Late_blight     0.2420    0.6126    0.3469       111
+                                Tomato___Leaf_Mold     0.3846    0.1099    0.1709        91
+                       Tomato___Septoria_leaf_spot     0.4392    0.4305    0.4348       151
+     Tomato___Spider_mites Two-spotted_spider_mite     0.0000    0.0000    0.0000         2
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus     0.4737    0.4737    0.4737        76
+                      Tomato___Tomato_mosaic_virus     0.1667    0.0185    0.0333        54
+                                  Tomato___healthy     0.0000    0.0000    0.0000        63
+
+                                         micro avg     0.4140    0.3639    0.3873      2572
+                                         macro avg     0.3794    0.3360    0.3302      2572
+                                      weighted avg     0.4150    0.3639    0.3629      2572
