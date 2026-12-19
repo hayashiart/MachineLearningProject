@@ -1,0 +1,61 @@
+{
+  "field_subset": "all",
+  "field_train": "none",
+  "field_val_acc_at_save": null,
+  "checkpoint": "../runs/lab_smallcnn_cuda/best.pt",
+  "model": "small_cnn",
+  "train_data": "PlantVillage train split (70%)",
+  "recipe": "baseline",
+  "selection": "lab val acc",
+  "wise_alpha": null,
+  "tta": false,
+  "field_skipped_unreadable": 0,
+  "field_images": 2578,
+  "field_classes": 28,
+  "top1_accuracy": 0.104,
+  "top1_correct": 268,
+  "top1_ci95_wilson": [
+    0.0928,
+    0.1163
+  ],
+  "top3_accuracy": 0.2467,
+  "top5_accuracy": 0.346,
+  "macro_f1_field_classes": 0.1015,
+  "weighted_f1_field_classes": 0.1139,
+  "restricted_28way_accuracy": 0.128,
+  "crop_accuracy": 0.2486,
+  "healthy_vs_diseased_accuracy": 0.7448,
+  "plantdoc_official_test_top1": 0.1441,
+  "plantdoc_official_test_n": 236,
+  "chance_top1_38way": 0.0263,
+  "mean_conf_correct": 0.5398,
+  "mean_conf_wrong": 0.4676,
+  "conf_threshold": 0.6,
+  "coverage_at_threshold": 0.2812,
+  "accuracy_at_threshold": 0.1476,
+  "wrong_but_confident": 618,
+  "most_predicted_classes": [
+    [
+      "Pepper,_bell___Bacterial_spot",
+      282
+    ],
+    [
+      "Peach___Bacterial_spot",
+      268
+    ],
+    [
+      "Potato___Early_blight",
+      230
+    ],
+    [
+      "Strawberry___Leaf_scorch",
+      159
+    ],
+    [
+      "Corn_(maize)___healthy",
+      136
+    ]
+  ],
+  "lab_val_acc_at_save": 0.9717652797698975,
+  "synth_val_acc_at_save": null
+}

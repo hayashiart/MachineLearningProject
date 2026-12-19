@@ -1,0 +1,363 @@
+train/Apple Scab Leaf/Apple-Scab-image-01.jpg
+train/Apple Scab Leaf/Apple-Scab_1_1.jpg
+train/Apple Scab Leaf/AppleScab02.jpg
+train/Apple Scab Leaf/apple-scab-disease.jpg
+train/Apple Scab Leaf/apple-scab-obst-krankheit-m7akxy.jpg
+train/Apple Scab Leaf/apple-scab-venturia-inaequalis-germinated-from-a-spore-shower-on-an-apple-leaf-X31BGG.jpg
+train/Apple Scab Leaf/applescab-500x383.jpg
+train/Apple Scab Leaf/applescab004.jpg
+train/Apple Scab Leaf/applescab_lf.jpg
+train/Apple Scab Leaf/applescableaf-pcd.jpg
+train/Apple Scab Leaf/appscab.jpg
+train/Apple Scab Leaf/image0002.jpg
+train/Apple Scab Leaf/scab_large.jpg
+train/Apple leaf/CRABAPPLE2_leaves.jpg
+train/Apple leaf/Crab-Apple-%28Malus-Sylvestris%29-Leaf.jpg
+train/Apple leaf/June%2B2010%2B022.JPG.jpg
+train/Apple leaf/depositphotos_30057617-Green-leaf-of-apple-tree.jpg
+train/Apple leaf/green-apple-leaf-slice-isolated-white-ripe-background-clipping-path-44598638.jpg
+train/Apple leaf/green-leaf-picture-id177130309?b=1&k=6&m=177130309&s=612x612&w=0&h=VP3U0AM5j0fvQqOwuI5f7cmb2Ji88mVep0eoXQaJRfs=.jpg
+train/Apple leaf/red-apple-one-leaf-13226302.jpg
+train/Apple leaf/ripe-red-apple-with-leaf-picture-id117485645?b=1&k=6&m=117485645&s=612x612&w=0&h=Ii96HYzF-2E5ky-IcXbVhvEFvU28o0rlkwagb7T6LhY=.jpg
+train/Apple leaf/stock-photo-apple-leaf-set-isolated-on-white-background-300957002.jpg
+train/Apple leaf/stock-photo-apple-leaves-collection-isolated-on-white-background-373945045.jpg
+train/Apple leaf/stock-photo-apple-leaves-isolated-on-a-white-background-leaf-from-an-apple-tree-cut-from-background-520909219.jpg
+train/Apple leaf/stock-photo-fresh-apple-leaf-isolated-on-white-collection-407823346.jpg
+train/Apple leaf/stock-photo-one-green-leaf-of-apple-tree-isolated-on-white-background-close-up-studio-photography-102522179.jpg
+train/Apple rust leaf/1-Severe-cedar-apple-rust-on-Ginger-Gold-1-Jul-09-1n5iktz.jpg
+train/Apple rust leaf/3-Rust-induced-leaf-scorch-1emjjbl.jpg
+train/Apple rust leaf/C0258424-Cedar_apple_rust_on_a_leaf-SPL.jpg
+train/Apple rust leaf/CedarApple_Rust168.jpg
+train/Apple rust leaf/Rust%20on%20Brandywine_ADJ.jpg
+train/Apple rust leaf/apple_F14b.jpg
+train/Apple rust leaf/apples_rusts-cedar-apple_01_zoom.jpg
+train/Apple rust leaf/buckinghamshire-speen-garden-detail-cedar-apple-rust-on-apple-underside-f5d3r7.jpg
+train/Apple rust leaf/car.jpg
+train/Apple rust leaf/car1.jpg
+train/Apple rust leaf/cedar_apple_rust_leaf.jpg
+train/Apple rust leaf/nPP7P.jpg
+train/Bell_pepper leaf spot/05.jpg
+train/Bell_pepper leaf spot/06.jpg
+train/Bell_pepper leaf spot/BacterialSpot08.jpg
+train/Bell_pepper leaf spot/P5270397.JPG.jpg
+train/Bell_pepper leaf spot/Septoria-leaf-spot.jpg
+train/Bell_pepper leaf spot/bacspot_confused_w_pseudomonas.jpg
+train/Bell_pepper leaf spot/bacterialspot3_600px.jpg
+train/Bell_pepper leaf spot/image_300x300%2523.jpeg?1472603886.jpg
+train/Bell_pepper leaf spot/pepper_phytophtera10x1200.jpg
+train/Bell_pepper leaf/5493139683d035a18fd0dfa12893f38b--outdoor-decor-worms.jpg
+train/Bell_pepper leaf/Bell-pepper-leaves.jpg
+train/Bell_pepper leaf/M7JV1.jpg
+train/Bell_pepper leaf/ee4ab32985e0f26d556ab9d6ac7d0a35.jpg
+train/Bell_pepper leaf/green-pepper-leaves-11364990.jpg
+train/Bell_pepper leaf/image_1500x1500%253E.jpeg?1472959493.jpg
+train/Bell_pepper leaf/pepper+leaves.JPG.jpg
+train/Bell_pepper leaf/white-pepper-plant-white-pepper-plant-piper-black-pepper-white-bell-pepper-plants-for-sale-pepper-plant-has-white-leaves.jpg
+train/Blueberry leaf/2198823523_4b8fdb3f03_b_d.jpg
+train/Blueberry leaf/6348380125_ae2d097496_z.jpg
+train/Blueberry leaf/BLUEBERRY-BLUE-CROP-LEAF-500x500.jpg
+train/Blueberry leaf/BLUEBERRY-SPARTAN-LEAF-500x500.jpg
+train/Blueberry leaf/Chlorotic-Blueberry-Leaf.jpg
+train/Blueberry leaf/P1200644+Vaccinium+alaskaense+Alaska+Blueberry+cr.jpg
+train/Blueberry leaf/P1200701+Vaccinium+ovalifolium+Oval-leaf+Blueberry+fruit++Heather+Meadows+cr.jpg
+train/Blueberry leaf/Red-Blueberry-Leaves.jpg
+train/Blueberry leaf/blueberry+leaf.jpg
+train/Blueberry leaf/blueberry-group-leaves-on-white-background-db8p44.jpg
+train/Blueberry leaf/blueberry-leaf-set-collection-isolated-white-58283965.jpg
+train/Blueberry leaf/blueberry-leaves-isolated-shadow-95294017.jpg
+train/Blueberry leaf/blueberry-leaves.jpg
+train/Blueberry leaf/highbush_blueberry1337725765530.jpg
+train/Blueberry leaf/immatureleaffootbug.jpg
+train/Blueberry leaf/leaf-blueberry-plant-vaccinium-corymbosum-north-america-usa-bush-103375785.jpg
+train/Cherry leaf/670px-User-Completed-Image-Identify-Cherry-Trees-2015.12.05-23.48.57.0.jpeg.jpg
+train/Cherry leaf/Bird-Cherry-%28Prunus-Padus%29-Leaf-and-Flowers.jpg
+train/Cherry leaf/CHERRY_CHOKE_leaves.jpg
+train/Cherry leaf/Catalina%20Island%20Cherry.JPG.jpg
+train/Cherry leaf/ECE47.jpg
+train/Cherry leaf/IMG_5892_original.JPG?1500348823.jpg
+train/Cherry leaf/black-brazilian-cherry-4988.jpeg.jpg
+train/Cherry leaf/img_3088.jpg
+train/Corn Gray leaf spot/FJ_010_F17220_B00010.jpg
+train/Corn Gray leaf spot/Figure%201.jpg
+train/Corn Gray leaf spot/Figure%204%20Grey%20leaf%20spot.jpg
+train/Corn Gray leaf spot/Gray-Leaf-Spot-on-Corn-um9znc.jpg
+train/Corn Gray leaf spot/GrayLeafSpot_Chilvers.jpg
+train/Corn Gray leaf spot/gls99-anamosa.jpg
+train/Corn Gray leaf spot/gray%20leaf%20spot.jpg
+train/Corn Gray leaf spot/grayspot.jpg
+train/Corn Gray leaf spot/rsz0803Figure5.jpg
+train/Corn leaf blight/186116-325x209-Northern-Corn-Leaf-Blight-Chilvers.jpg
+train/Corn leaf blight/220px-Sporulation_on_leaf.JPG.jpg
+train/Corn leaf blight/CmyiAkUUIAAqSEa.jpg
+train/Corn leaf blight/Cochliobolus_heterostrophus.jpg
+train/Corn leaf blight/Corn-disease-small-NCLB-lesions-A-Nelson-6-16-2015-F2.jpg
+train/Corn leaf blight/DSCN0119.jpg
+train/Corn leaf blight/Figure-2-.jpg
+train/Corn leaf blight/NCLB6.jpg
+train/Corn leaf blight/Northern-Corn-Leaf-Blight-in-Sweet-Corn.jpg
+train/Corn leaf blight/Northern-corn-leaf-blight-NM-F2.jpg
+train/Corn leaf blight/P1000367.jpg
+train/Corn leaf blight/P6120019.jpg
+train/Corn leaf blight/SAM_0376.JPG.jpg
+train/Corn leaf blight/bacterial-leaf-streak-corn.jpg
+train/Corn leaf blight/corn-bacterial-leaf-streak-f4.jpg
+train/Corn leaf blight/corn-bacterial-leaf-streak-f7a-b.jpg
+train/Corn leaf blight/corn-bacterial-leaf-streak-narrow-stripes.jpg
+train/Corn leaf blight/corn-fig-1.jpg
+train/Corn leaf blight/corn-gray-leaf-spot-f5.jpg
+train/Corn leaf blight/corn-several-Holcus%20spot%20lesions-f4.jpg
+train/Corn leaf blight/corn-stalk-rot-leaf-symptoms-F1.jpg.jpeg
+train/Corn leaf blight/gls99-anamosa-400x334.jpg
+train/Corn leaf blight/image.jpg
+train/Corn leaf blight/img_5593211e4bf88_49361.jpg
+train/Corn leaf blight/leafblightcorn.jpg
+train/Corn leaf blight/rsz0731northernleafblightcigarshapedlesionsfig5.jpg
+train/Corn leaf blight/stock-photo-northern-corn-leaf-blight-nclb-is-a-foliar-disease-of-corn-maize-caused-by-exserohilum-turcicum-592778861.jpg
+train/Corn leaf blight/swcdg1.jpg
+train/Corn rust leaf/37310253326_7f32b316d1_b.jpg
+train/Corn rust leaf/37310253806_04fee91918_b.jpg
+train/Corn rust leaf/Corn-Southern-Rust-7-17-F1.jpg
+train/Corn rust leaf/Corn-southern-rust-early-F1a-8-7-15.jpg
+train/Corn rust leaf/CornRust1.jpg
+train/Corn rust leaf/IMG_1376-300x300.jpg
+train/Corn rust leaf/Resized_DSC_0191_Rust-Closeup.jpg
+train/Corn rust leaf/corn%20rust.jpg
+train/Corn rust leaf/corn-common-rust-f5-R.jpg
+train/Corn rust leaf/corn-rust-disease-pests-leaf-260nw-1038062233.jpg
+train/Corn rust leaf/corn-rust.jpg
+train/Corn rust leaf/corn-southern-rust-spores.jpg
+train/Corn rust leaf/g14-1680-6.jpg
+train/Corn rust leaf/image1.jpg
+train/Corn rust leaf/southernrust.jpg
+train/Corn rust leaf/web1_cusoutherncornrust.jpg
+train/Peach leaf/0052.jpg
+train/Peach leaf/22+August+2013+010-1.jpg
+train/Peach leaf/24570793-peach-leaf.jpg
+train/Peach leaf/6uo5q.jpg
+train/Peach leaf/DSCN1913.JPG.jpg
+train/Peach leaf/dsc06413.jpg
+train/Peach leaf/fresh-peach-green-leaf-3346348.jpg
+train/Peach leaf/peach-leaf-1677674.jpg
+train/Peach leaf/peach-leaf-isolated-white-background-42295196.jpg
+train/Peach leaf/peach-leaves-18058413.jpg
+train/Peach leaf/peach-with-leaf-isolated-on-white-picture-id466696757.jpg
+train/Peach leaf/peaches-growing-in-tree.jpg
+train/Peach leaf/peaches-w-leaves.jpg
+train/Peach leaf/stock-photo-peach-leaf-isolated-363604259.jpg
+train/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-254975221.jpg
+train/Peach leaf/stock-photo-peach-leaves-isolated-on-white-background-302224460.jpg
+train/Potato leaf early blight/1024_x_576_-_alternaria_early_infection_symptoms_spreading.jpg
+train/Potato leaf early blight/1200px-Late_blight_on_potato_leaf_2.jpg
+train/Potato leaf early blight/1573852-Early-Blight-e1515624612559.jpg
+train/Potato leaf early blight/2OBH_29_Gardening_early_blight.jpg
+train/Potato leaf early blight/AGS-154646-S-5801.jpg
+train/Potato leaf early blight/Blght.jpg
+train/Potato leaf early blight/Leaves-with-early-blight-need-to-be-removed-225x300.jpg
+train/Potato leaf early blight/Potato_Blight_Leaf.jpg
+train/Potato leaf early blight/f204d9b6516c961f48502e0b7ae3f746.jpg
+train/Potato leaf early blight/home-design.jpg
+train/Potato leaf early blight/potato-blight-leaf.jpg
+train/Potato leaf early blight/potato-blight-phytophora-infestans-close-up-of-infected-leaf-showing-a60hxn.jpg
+train/Potato leaf early blight/potato-blight-showing-on-potato-plant-leaves-KJ70DB.jpg
+train/Potato leaf early blight/potato_early-blight_04_zoom.jpg
+train/Potato leaf early blight/potatoaltkc.jpg
+train/Potato leaf early blight/potatoearlyblightcloseup_pdc.jpg
+train/Potato leaf late blight/2619_600.jpg
+train/Potato leaf late blight/B2650062-Potato_late_blight-SPL.jpg
+train/Potato leaf late blight/B2750121-Potato_late_blight-SPL.jpg
+train/Potato leaf late blight/IMG_0019.jpg
+train/Potato leaf late blight/IMG_5813-1024x768.jpg
+train/Potato leaf late blight/Late-Blight-56a34bc55f9b58b7d0d15210.jpg
+train/Potato leaf late blight/LateBlightFig3new.jpg
+train/Potato leaf late blight/fig1a_500.jpg
+train/Potato leaf late blight/figure-7-gudmestad-opt.jpeg.jpg
+train/Potato leaf late blight/late-blight-midwest_twitter.jpg
+train/Potato leaf late blight/phytophthora-infestans-potato-blight-first-foliar-symptoms-on-solanum-EJKRCK.jpg
+train/Potato leaf late blight/potato_late-blight_05_zoom.jpg
+train/Potato leaf late blight/potato_late-blight_07_zoom.jpg
+train/Potato leaf late blight/potatolb_symptoms_meg-cornell_300x225.jpg
+train/Raspberry leaf/1-flowering-raspberry.jpg
+train/Raspberry leaf/140626%20Tiny%20Tree%20frog%20on%20raspberry%20leaf%20%281%29_0.jpg
+train/Raspberry leaf/171322132-56a6d3693df78cf7729070d3.jpg
+train/Raspberry leaf/2905.jpg
+train/Raspberry leaf/Lexicon_Raspberry.jpg
+train/Raspberry leaf/basketofraspberryleaves.jpg
+train/Raspberry leaf/depositphotos_22512509-stock-photo-raspberry-leaf.jpg
+train/Raspberry leaf/feuille-de-framboisier.jpg
+train/Raspberry leaf/groovy-raspberry1000x1000.jpg
+train/Raspberry leaf/leaves-of-a-raspberry-stock-photo-1206396.jpg
+train/Raspberry leaf/leaves-of-a-raspberry-stock-photo-1214081.jpg
+train/Raspberry leaf/raspberry-leaf-26572588.jpg
+train/Raspberry leaf/raspberry-leaves-1024x783.jpg
+train/Raspberry leaf/raspberry-leaves-isolated-white-background-15358743.jpg
+train/Raspberry leaf/rubus-idaeus-8280814-9.jpg
+train/Raspberry leaf/rubus-idaeus-strigosus-le-ahaines-a.jpg
+train/Raspberry leaf/rubus-idaeus_0714_122911.jpg
+train/Soyabean leaf/DM-on-soy.jpg
+train/Soyabean leaf/KDeficientSoyBean.jpg
+train/Soyabean leaf/Soybean%20oil%20leaf.JPG.jpg
+train/Soyabean leaf/agron10.jpg
+train/Soyabean leaf/close-up-shot-of-soy-leaves-glistening-in-the-sunshine-picture-id157639700?s=612x612.jpg
+train/Soyabean leaf/depositphotos_15928367-stock-photo-soy-leaf.jpg
+train/Soyabean leaf/double-crop-soybean-leaves-Aug-19-2013_thumb.jpg
+train/Soyabean leaf/soybeans-leaves.jpg
+train/Soyabean leaf/stock-photo-green-soy-leaves-in-the-field-agricultural-background-31501516.jpg
+train/Squash Powdery mildew leaf/100_08631.jpg
+train/Squash Powdery mildew leaf/10_22-jul-11_f11.jpg
+train/Squash Powdery mildew leaf/15005869179_9f39994957_z.jpg
+train/Squash Powdery mildew leaf/16459846140_4f0a2762e3_z.jpg
+train/Squash Powdery mildew leaf/207.jpg
+train/Squash Powdery mildew leaf/Aug+22+052.jpg
+train/Squash Powdery mildew leaf/DIYPowderyMildewSpray.jpg
+train/Squash Powdery mildew leaf/DSC05432.JPG.jpg
+train/Squash Powdery mildew leaf/Healthy+squash+leaves.jpg
+train/Squash Powdery mildew leaf/Powdery-Mildew-on-Cucumber-Leaf.jpg
+train/Squash Powdery mildew leaf/Powdery-mildew-on-pumpkin-leaf-for-web.jpg
+train/Squash Powdery mildew leaf/Powdery_Mildew_Squash.jpg
+train/Squash Powdery mildew leaf/dusty-mildew-on-plants-downy-mildew-zucchini-plants-powdery-mildew-treatment-tomato-plants.jpg
+train/Squash Powdery mildew leaf/flora-ivy-plant-food-produce-vegetable-conifer-tree-squash-rock.jpg
+train/Squash Powdery mildew leaf/img_0963.jpg
+train/Squash Powdery mildew leaf/p1070482.jpg
+train/Squash Powdery mildew leaf/pm-001.jpg
+train/Squash Powdery mildew leaf/powdery%20mildew%20of%20squash.jpg
+train/Squash Powdery mildew leaf/powderymildew-on-squash.jpg
+train/Strawberry leaf/4719232-strawberry-with-green-leaves-and-flower-isolated-on-white-background.jpg
+train/Strawberry leaf/Leaves%2C_Wild_strawberry_-_Flickr_-_nekonomania.jpg
+train/Strawberry leaf/Leaves-of-Strawberries.jpg
+train/Strawberry leaf/Strawberry-Leaves.jpg
+train/Strawberry leaf/creeping-cinquefoil-potentilla-reptans-4.jpg
+train/Strawberry leaf/depositphotos_1090254-Strawberry-leaves.jpg
+train/Strawberry leaf/depositphotos_6570375-stock-photo-strawberry-leaf.jpg
+train/Strawberry leaf/depositphotos_6570387-stock-photo-strawberry-leaf.jpg
+train/Strawberry leaf/dew-on-a-leaf-stock-image-1226834.jpg
+train/Strawberry leaf/green-strawberry-leaf-isolated-on-white-picture-id623362994?k=6&m=623362994&s=612x612&w=0&h=l350NQvVUUsLkRD1jOeEDnUledIWPjFXi86jd_Uv0OE=.jpg
+train/Strawberry leaf/green-strawberry-leaf-isolated-on-white-picture-id654400974?k=6&m=654400974&s=612x612&w=0&h=x97U-8miyZxfXvAUVMbPGGj6_Lt-p35dVXiu1zuBt-Q=.jpg
+train/Strawberry leaf/stock-photo-strawberry-leaves-collection-isolated-on-white-163409792.jpg
+train/Strawberry leaf/strawberry-leaf-isolated-on-white-background-picture-id487562700?k=6&m=487562700&s=612x612&w=0&h=uJYH7WuQOtfgoSp4EKzGuRPXoejL470Pkh_zMoIJYEs=.jpg
+train/Strawberry leaf/strawberry-leaf-stock-image-3662904.jpg
+train/Tomato Early blight leaf/1058_0.jpeg?itok=OQkdtxgv.jpg
+train/Tomato Early blight leaf/30053_original.jpg
+train/Tomato Early blight leaf/Early+Blight+-+Tomatoes.jpg
+train/Tomato Early blight leaf/Early-bligh_t.jpg
+train/Tomato Early blight leaf/Early-blight.jpg
+train/Tomato Early blight leaf/Early_Blight_of_Tomato1687.jpg
+train/Tomato Early blight leaf/Tomato-Early-Blight.jpg
+train/Tomato Early blight leaf/Tomato-blight-large.jpg
+train/Tomato Early blight leaf/Tomato-diseases-prevention-treatment.-Early-blight..jpg
+train/Tomato Early blight leaf/august-11-early-leaf-blight-single-leaf.jpg
+train/Tomato Early blight leaf/early-blight-in-high-tunnel-tomatoes-19tm74h.jpg
+train/Tomato Early blight leaf/tomato-blight-phytophthora-infestans-early-stages-on-tomato-plant-b5n952.jpg
+train/Tomato Early blight leaf/tomato-early-blight-1.jpg
+train/Tomato Septoria leaf spot/128110613-56a6d3633df78cf7729070ad.jpg
+train/Tomato Septoria leaf spot/5454635393351680.jpeg.jpg
+train/Tomato Septoria leaf spot/5579e3247db73.image.jpg
+train/Tomato Septoria leaf spot/5c77186a4ea326e5495c9d03cd89ce16.jpg
+train/Tomato Septoria leaf spot/6+1+09+019.jpg
+train/Tomato Septoria leaf spot/6078710516023296.jpeg.jpg
+train/Tomato Septoria leaf spot/6134794031202304-600x272.jpeg.jpg
+train/Tomato Septoria leaf spot/6242739939180544.jpeg.jpg
+train/Tomato Septoria leaf spot/66e7583ebe11cf0bd06435e4167bd4fd.jpg
+train/Tomato Septoria leaf spot/Septoria-Tomato.jpg
+train/Tomato Septoria leaf spot/Tomato+Problems+Septoria+Leaf+Spot.jpg
+train/Tomato Septoria leaf spot/bed-4-tomatoes-23jun13.jpg
+train/Tomato Septoria leaf spot/eb56b488e349c2de423ab6afbcc4bd5b.jpg
+train/Tomato Septoria leaf spot/img_6564.jpg
+train/Tomato Septoria leaf spot/septoria+on+rudbeckia.jpg
+train/Tomato Septoria leaf spot/septoria-leaf-spot-tomatoes2x2400-202yoxg.jpg
+train/Tomato Septoria leaf spot/septoria-lycopersici-ascomycota-common-fungal-leaf-disease-of-tomato-picture-id128110611.jpg
+train/Tomato Septoria leaf spot/tomato-blight-treatment-blight.jpg
+train/Tomato Septoria leaf spot/tomato-septoria-3-500x384.jpg
+train/Tomato Septoria leaf spot/tomato-septoria-3.jpg
+train/Tomato Septoria leaf spot/tomato-septoria-leaf-spot--.jpg
+train/Tomato Septoria leaf spot/tomatofactsheet.png.png
+train/Tomato leaf bacterial spot/05-069f1.jpg
+train/Tomato leaf bacterial spot/13582051_f520.jpg
+train/Tomato leaf bacterial spot/250?cb=20100819110637.jpg
+train/Tomato leaf bacterial spot/266914753eb19d87b80567baed1a0f66.jpg
+train/Tomato leaf bacterial spot/30290.jpg
+train/Tomato leaf bacterial spot/59380.jpg
+train/Tomato leaf bacterial spot/CankerFoliar-copy-50-QUALITY-122b09b.jpg
+train/Tomato leaf bacterial spot/LyraEDISServlet.jpg
+train/Tomato leaf bacterial spot/Tomato2_original.JPG?1472597932.jpg
+train/Tomato leaf bacterial spot/bact-spot-leaf-big.jpg
+train/Tomato leaf bacterial spot/bacterial-leaf-spot.jpg
+train/Tomato leaf bacterial spot/bacterialLeafSpot07-2jqdlmz.jpg
+train/Tomato leaf bacterial spot/bacterialSpeck03510339f27656b-1scmgh1.jpg
+train/Tomato leaf bacterial spot/clothes014.jpg
+train/Tomato leaf bacterial spot/leaf-spot3-big.jpg
+train/Tomato leaf late blight/600.jpg
+train/Tomato leaf late blight/IMG_5813.jpg
+train/Tomato leaf late blight/LB-2-225x300.jpg
+train/Tomato leaf late blight/LBleaf2INIA_0.jpg
+train/Tomato leaf late blight/Late-blight-tomato-leaf-VikramBisht-MBag.jpg
+train/Tomato leaf late blight/Tomato%20late%20blight%20lesion%20closeup%2013F.JPG.jpg
+train/Tomato leaf late blight/TomatoBlight.JPG.jpg
+train/Tomato leaf late blight/Tomato_Blight_Leaves.JPG.jpg
+train/Tomato leaf late blight/late-blight-TomC2-10.jpg
+train/Tomato leaf late blight/late-blight-phytophthora-infestans-damage-to-tomato-leaves-and-fruit-cmnxnf.jpg
+train/Tomato leaf late blight/late_blight_tomato_leavesx500.jpg
+train/Tomato leaf late blight/late_blight_tomato_transplant2x1200.jpg
+train/Tomato leaf late blight/lb_leaf_lesions4x1200.jpg
+train/Tomato leaf late blight/stock-photo-tomato-plants-infected-by-the-late-blight-plant-pathogen-phytophthora-infestans-macro-539209615.jpg
+train/Tomato leaf late blight/tomato-late-blight-conn-2015-137c.jpg
+train/Tomato leaf late blight/tomato-late-blight-phytophthora-infestans-necrosis-sporulation-on-a-tomato-leaf-underside-XA233C.jpg
+train/Tomato leaf mosaic virus/TNRV2.jpg
+train/Tomato leaf mosaic virus/ab40cce958c60d8b6e0ec2e4fdb8f526.jpg
+train/Tomato leaf mosaic virus/dahliaviralsymptoms2lowresjpg.jpg
+train/Tomato leaf mosaic virus/fig1-2k11-163-165.jpg
+train/Tomato leaf mosaic virus/tomato-fern-leaf-a-symptom-of-tmv-cmv-or-pepmv-virus-on-tomato-plants-h6ey8w.jpg
+train/Tomato leaf mosaic virus/tomato-leaf-herbicide-damage.jpg
+train/Tomato leaf mosaic virus/tomato-mosaic-virus-F0BA26.jpg
+train/Tomato leaf yellow virus/072.jpg
+train/Tomato leaf yellow virus/18071.img.jpg
+train/Tomato leaf yellow virus/29994445671_b6914b44d0_b.jpg
+train/Tomato leaf yellow virus/TYLCV-tomate-DB-441-170.jpg
+train/Tomato leaf yellow virus/TYLCV-tomate-DB-445-171.jpg
+train/Tomato leaf yellow virus/TYLCV1.jpg
+train/Tomato leaf yellow virus/Tomato2.jpg
+train/Tomato leaf yellow virus/dscn1652cropped.jpg
+train/Tomato leaf yellow virus/leaf%20curl_3.jpg
+train/Tomato leaf yellow virus/role-of-whitefly-in-plant-virus-transmission-by-pmanikandan-13-638.jpg
+train/Tomato leaf yellow virus/tomato-yellow-closeup-3.jpg
+train/Tomato leaf yellow virus/tylcv.jpg
+train/Tomato leaf/003.JPG.jpg
+train/Tomato leaf/1688.jpg
+train/Tomato leaf/20160428_080421.jpg
+train/Tomato leaf/Fig-2.jpg
+train/Tomato leaf/happier-inside.jpg
+train/Tomato leaf/p1011399.jpg
+train/Tomato leaf/single-a-green-leaf-of-tomato-picture-id496662675?k=6&m=496662675&s=612x612&w=0&h=6zKfv022H_9cLQSIR_kpcOAlTeg1eIVtLBbc80PQA7Y=.jpg
+train/Tomato leaf/stock-photo-tomato-leaves-close-up-macro-shot-isolated-on-white-background-78796204.jpg
+train/Tomato leaf/tomato-leaf-close-up.jpg
+train/Tomato mold leaf/ArticleImage.aspx?imgid=4987.jpg
+train/Tomato mold leaf/Botrytis-Tomato-Seedlings-2-copy-50QUALITY-17wck0d.jpg
+train/Tomato mold leaf/DSCN2697.jpg
+train/Tomato mold leaf/Leaf+mold+tomato+%25283%2529.JPG.jpg
+train/Tomato mold leaf/Leaf-mold-caused-by-the-fungal-pathogen-Passalore-fulva-in-tomatoes.jpg
+train/Tomato mold leaf/d-to-tylv-fo005-14496A31BE70553130A.jpg
+train/Tomato mold leaf/latest?cb=20100723105221.jpg
+train/Tomato mold leaf/leaf%2Binf%2B800%2B1.jpg
+train/Tomato mold leaf/leaf_mold_tomato5x1200.jpg
+train/Tomato mold leaf/tdisease12.jpg
+train/Tomato mold leaf/tomato-leaf-mold-infection-on-a-leaf-top-and-underside-picture-id81781575?s=612x612.jpg
+train/Tomato mold leaf/tomato.jpg
+train/Tomato mold leaf/tomato_fulvia.jpg
+train/Tomato two spotted spider mites leaf/comparing-diseases-4-canker-tomato-1y51ejs.jpg
+train/grape leaf black rot/00gb.jpg
+train/grape leaf black rot/35327886795_6f608e0eaa_b.jpg
+train/grape leaf black rot/Black_Rot_of_Grapes1154.jpg
+train/grape leaf black rot/Black_Rot_of_Grapes1155.jpg
+train/grape leaf black rot/DCDl_p8UQAAf2hP.jpg
+train/grape leaf black rot/Guignardia_bidwellii_%28black_rot%29_on_grape_1.jpg
+train/grape leaf black rot/black-rot-guignardia-bidwellii-leaf-spot-lesions-on-muscadine-grape-x85jjd.jpg
+train/grape leaf black rot/black-rot-of-grape_figure-1.jpg
+train/grape leaf black rot/image_original.jpeg?1495058318.jpg
+train/grape leaf/4635766-green-grapevine-leaves.jpg
+train/grape leaf/6cy5kMMEi.jpg
+train/grape leaf/IMG_2666.jpg
+train/grape leaf/blue-grape-cluster-leaves-3323887.jpg
+train/grape leaf/grape-leaf-isolated-cut-out-on-white-background-picture-id172320164?s=612x612.jpg
+train/grape leaf/grape-leaves-19091-1920x1200.jpg
+train/grape leaf/grape-leaves-3368435.jpg
+train/grape leaf/grape-vines-3876069.jpg
+train/grape leaf/vine-leaves-10824119.jpg

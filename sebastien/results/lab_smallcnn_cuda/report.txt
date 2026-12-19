@@ -1,0 +1,53 @@
+checkpoint: ../runs/lab_smallcnn_cuda/best.pt
+device: cuda
+test images: 8146
+accuracy: 0.9767
+mean top-1 confidence: 0.8406
+inference ms/image (batch=1): 0.83
+params: 398662
+checkpoint MB: 1.5
+
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab     0.9891    0.9681    0.9785        94
+                                 Apple___Black_rot     0.9892    0.9892    0.9892        93
+                          Apple___Cedar_apple_rust     1.0000    1.0000    1.0000        41
+                                   Apple___healthy     0.9836    0.9756    0.9796       246
+                               Blueberry___healthy     0.9868    0.9956    0.9912       226
+          Cherry_(including_sour)___Powdery_mildew     0.9936    0.9873    0.9905       158
+                 Cherry_(including_sour)___healthy     0.9844    0.9844    0.9844       128
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     0.8718    0.8831    0.8774        77
+                       Corn_(maize)___Common_rust_     1.0000    0.9888    0.9944       179
+               Corn_(maize)___Northern_Leaf_Blight     0.9315    0.9252    0.9283       147
+                            Corn_(maize)___healthy     0.9943    1.0000    0.9971       174
+                                 Grape___Black_rot     0.9942    0.9718    0.9829       177
+                      Grape___Esca_(Black_Measles)     0.9952    0.9952    0.9952       207
+        Grape___Leaf_blight_(Isariopsis_Leaf_Spot)     0.9818    1.0000    0.9908       162
+                                   Grape___healthy     1.0000    0.9219    0.9593        64
+          Orange___Haunglongbing_(Citrus_greening)     0.9952    0.9988    0.9970       826
+                            Peach___Bacterial_spot     0.9885    0.9971    0.9928       344
+                                   Peach___healthy     1.0000    0.9259    0.9615        54
+                     Pepper,_bell___Bacterial_spot     0.9732    0.9667    0.9699       150
+                            Pepper,_bell___healthy     0.9736    0.9955    0.9844       222
+                             Potato___Early_blight     0.9677    1.0000    0.9836       150
+                              Potato___Late_blight     0.9459    0.9333    0.9396       150
+                                  Potato___healthy     1.0000    0.4783    0.6471        23
+                               Raspberry___healthy     1.0000    0.8909    0.9423        55
+                                 Soybean___healthy     0.9657    0.9961    0.9807       764
+                           Squash___Powdery_mildew     0.9964    1.0000    0.9982       275
+                          Strawberry___Leaf_scorch     0.9940    1.0000    0.9970       167
+                              Strawberry___healthy     0.9429    0.9706    0.9565        68
+                           Tomato___Bacterial_spot     0.9544    0.9843    0.9691       319
+                             Tomato___Early_blight     0.9615    0.8333    0.8929       150
+                              Tomato___Late_blight     0.9338    0.9338    0.9338       287
+                                Tomato___Leaf_Mold     0.9860    0.9860    0.9860       143
+                       Tomato___Septoria_leaf_spot     0.9844    0.9547    0.9693       265
+     Tomato___Spider_mites Two-spotted_spider_mite     0.9494    0.9683    0.9587       252
+                              Tomato___Target_Spot     0.9217    0.9479    0.9346       211
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus     0.9913    0.9888    0.9900       803
+                      Tomato___Tomato_mosaic_virus     1.0000    0.9107    0.9533        56
+                                  Tomato___healthy     0.9754    0.9958    0.9855       239
+
+                                          accuracy                         0.9767      8146
+                                         macro avg     0.9762    0.9538    0.9622      8146
+                                      weighted avg     0.9769    0.9767    0.9763      8146

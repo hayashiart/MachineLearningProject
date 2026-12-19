@@ -1,0 +1,14 @@
+{
+  "model": "small_cnn",
+  "device": "cuda",
+  "checkpoint": "../runs/lab_smallcnn_cuda/best.pt",
+  "test_images": 8146,
+  "test_accuracy": 0.9767,
+  "macro_f1": 0.9622,
+  "weighted_f1": 0.9763,
+  "mean_top1_confidence": 0.8406,
+  "inference_ms_per_image": 0.83,
+  "params": 398662,
+  "checkpoint_mb": 1.5,
+  "val_acc_at_save": 0.9717652797698975
+}
