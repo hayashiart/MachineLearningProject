@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LeafScan Result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F7A4D}a:hover{color:#165C39}
+</style>
+</helmet>
+<div style="width: 390px; height: 1080px; box-sizing: border-box; display: flex; flex-direction: column; background: #F3F6F1; color: #12261C; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 56px 12px 8px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #12261C; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 17px; font-weight: 600">Result</span>
+<span style="width: 48px; height: 48px"></span>
+</header>
+<main style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 4px 20px 24px">
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; border-radius: 20px; background: #DCE7DD; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; color: #4E6157">
+<svg aria-hidden="true" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path><path d="M5 19l7-7"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">Leaf photo</span>
+</div>
+<sc-if value="{{ heat }}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="Heatmap: the model focused on the lower right of the leaf" style="position: absolute; inset: 0; background: radial-gradient(circle at 62% 58%, rgba(196, 61, 10, 0.78) 0%, rgba(232, 150, 30, 0.55) 22%, rgba(240, 210, 80, 0.3) 40%, rgba(240, 210, 80, 0) 58%)"></div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 13px; line-height: 1.35; color: #4E6157">Warm areas show where the model looked.</span>
+<div role="group" aria-label="Photo view" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D5DED6; flex-shrink: 0">
+<button type="button" aria-pressed="{{ photoPressed }}" onClick="{{ showPhoto }}" style="height: 44px; padding: 0 14px; border: none; border-radius: 999px; font: 600 14px 'IBM Plex Sans', system-ui, sans-serif; background: {{ photoBg }}; color: {{ photoFg }}">Photo</button>
+<button type="button" aria-pressed="{{ heatPressed }}" onClick="{{ showHeat }}" style="height: 44px; padding: 0 14px; border: none; border-radius: 999px; font: 600 14px 'IBM Plex Sans', system-ui, sans-serif; background: {{ heatBg }}; color: {{ heatFg }}">Heatmap</button>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px 6px 8px; border-radius: 999px; background: #FBEBDD; color: #8A3D06; font-size: 14px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg>
+<span>Disease detected</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 500; color: #4E6157">Tomato</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em">Late blight</h1>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 500; color: #9A4508">97%</span>
+<span style="font-size: 15px; color: #4E6157">confidence</span>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DED6">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4E6157">Other possibilities</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 600">Tomato · Late blight</span><span style="font-family: 'IBM Plex Mono', monospace">97%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #E7ECE7"><div style="width: 97%; height: 6px; border-radius: 3px; background: #B4530A"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Tomato · Early blight</span><span style="font-family: 'IBM Plex Mono', monospace">2%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #E7ECE7"><div style="width: 2%; height: 6px; border-radius: 3px; background: #4E6157"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Potato · Late blight</span><span style="font-family: 'IBM Plex Mono', monospace">1%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #E7ECE7"><div style="width: 1%; height: 6px; border-radius: 3px; background: #4E6157"></div></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DED6">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4E6157">What to do</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4E6157">[Short description of the disease from disease_info.json]</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.45">
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1F7A4D">01</span><span>[Advice step from disease_info.json]</span></li>
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1F7A4D">02</span><span>[Advice step from disease_info.json]</span></li>
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1F7A4D">03</span><span>[Advice step from disease_info.json]</span></li>
+</ol>
+</section>
+<section style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<a href="Camera.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 20px; background: #1F7A4D; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<span>Scan another leaf</span>
+</a>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #4E6157">Saved to <a href="History.dc.html" style="font-weight: 600">History</a></p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+const heat = (this.state || {}).heat !== false;
+return {
+heat: heat,
+heatPressed: heat ? 'true' : 'false',
+photoPressed: heat ? 'false' : 'true',
+heatBg: heat ? '#12261C' : 'transparent',
+heatFg: heat ? '#FFFFFF' : '#12261C',
+photoBg: heat ? 'transparent' : '#12261C',
+photoFg: heat ? '#12261C' : '#FFFFFF',
+showHeat: () => this.setState({ heat: true }),
+showPhoto: () => this.setState({ heat: false })
+};
+}
+}
+</script>
+</body>
+</html>

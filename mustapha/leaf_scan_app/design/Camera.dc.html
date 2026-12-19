@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LeafScan Camera</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#E1EFE6}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #0E1A14; color: #FFFFFF; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 56px 12px 8px">
+<a href="Main.dc.html" aria-label="Close camera" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #FFFFFF; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</a>
+<span style="font-size: 17px; font-weight: 600">Scan a leaf</span>
+<button type="button" aria-label="Flash off" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: none; background: transparent; color: #FFFFFF; padding: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L6 13h5l-1 8 7-10h-5z"></path></svg>
+</button>
+</header>
+<div style="flex: 1; position: relative; margin: 8px 16px 0; border-radius: 24px; background: #1B2B22; display: flex; align-items: center; justify-content: center">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A9BDB0">Camera preview</span>
+<div aria-hidden="true" style="position: absolute; left: 39px; top: 96px; width: 280px; height: 320px">
+<div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 3px solid #FFFFFF; border-top: 3px solid #FFFFFF; border-top-left-radius: 16px"></div>
+<div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 3px solid #FFFFFF; border-top: 3px solid #FFFFFF; border-top-right-radius: 16px"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-left: 3px solid #FFFFFF; border-bottom: 3px solid #FFFFFF; border-bottom-left-radius: 16px"></div>
+<div style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-right: 3px solid #FFFFFF; border-bottom: 3px solid #FFFFFF; border-bottom-right-radius: 16px"></div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 20px; display: flex; justify-content: center">
+<span style="padding: 10px 16px; border-radius: 999px; background: #0E1A14; font-size: 15px; font-weight: 500">Fit one leaf inside the frame</span>
+</div>
+</div>
+<footer style="display: flex; align-items: center; justify-content: space-between; padding: 28px 36px 44px">
+<a href="Result.dc.html" aria-label="Choose from gallery" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #1B2B22; color: #FFFFFF; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M4 16l5-5 4 4 3-3 4 4"></path></svg>
+</a>
+<a href="Result.dc.html" aria-label="Take photo" style="width: 84px; height: 84px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 4px solid #FFFFFF; text-decoration: none">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF"></span>
+</a>
+<button type="button" aria-label="Switch camera" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: none; background: #1B2B22; color: #FFFFFF; padding: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.5-4M4 4v4h4"></path><path d="M4 13a8 8 0 0014.5 4M20 20v-4h-4"></path></svg>
+</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

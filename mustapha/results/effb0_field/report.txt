@@ -1,0 +1,54 @@
+model: efficientnet_b0
+evaluated_on: held-out test split
+images: 8146
+accuracy: 0.9949668548981095
+macro_f1: 0.9907624219138169
+parameters: 4056226
+weights_mb: 16.5
+inference_ms_per_image: 17.76
+device: mps
+
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab     0.9895    1.0000    0.9947        94
+                                 Apple___Black_rot     1.0000    1.0000    1.0000        93
+                          Apple___Cedar_apple_rust     1.0000    1.0000    1.0000        41
+                                   Apple___healthy     1.0000    0.9959    0.9980       246
+                               Blueberry___healthy     1.0000    1.0000    1.0000       226
+          Cherry_(including_sour)___Powdery_mildew     1.0000    0.9937    0.9968       158
+                 Cherry_(including_sour)___healthy     1.0000    0.9922    0.9961       128
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     0.7957    0.9610    0.8706        77
+                       Corn_(maize)___Common_rust_     1.0000    1.0000    1.0000       179
+               Corn_(maize)___Northern_Leaf_Blight     0.9771    0.8707    0.9209       147
+                            Corn_(maize)___healthy     0.9943    1.0000    0.9971       174
+                                 Grape___Black_rot     1.0000    1.0000    1.0000       177
+                      Grape___Esca_(Black_Measles)     1.0000    1.0000    1.0000       207
+        Grape___Leaf_blight_(Isariopsis_Leaf_Spot)     1.0000    1.0000    1.0000       162
+                                   Grape___healthy     1.0000    1.0000    1.0000        64
+          Orange___Haunglongbing_(Citrus_greening)     1.0000    1.0000    1.0000       826
+                            Peach___Bacterial_spot     1.0000    1.0000    1.0000       344
+                                   Peach___healthy     0.9818    1.0000    0.9908        54
+                     Pepper,_bell___Bacterial_spot     0.9934    1.0000    0.9967       150
+                            Pepper,_bell___healthy     0.9955    1.0000    0.9978       222
+                             Potato___Early_blight     1.0000    1.0000    1.0000       150
+                              Potato___Late_blight     0.9867    0.9867    0.9867       150
+                                  Potato___healthy     1.0000    0.9130    0.9545        23
+                               Raspberry___healthy     1.0000    1.0000    1.0000        55
+                                 Soybean___healthy     1.0000    0.9987    0.9993       764
+                           Squash___Powdery_mildew     1.0000    1.0000    1.0000       275
+                          Strawberry___Leaf_scorch     1.0000    1.0000    1.0000       167
+                              Strawberry___healthy     1.0000    1.0000    1.0000        68
+                           Tomato___Bacterial_spot     0.9938    1.0000    0.9969       319
+                             Tomato___Early_blight     0.9801    0.9867    0.9834       150
+                              Tomato___Late_blight     0.9894    0.9791    0.9842       287
+                                Tomato___Leaf_Mold     1.0000    1.0000    1.0000       143
+                       Tomato___Septoria_leaf_spot     1.0000    1.0000    1.0000       265
+     Tomato___Spider_mites Two-spotted_spider_mite     1.0000    0.9921    0.9960       252
+                              Tomato___Target_Spot     0.9859    0.9953    0.9906       211
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus     1.0000    1.0000    1.0000       803
+                      Tomato___Tomato_mosaic_virus     1.0000    1.0000    1.0000        56
+                                  Tomato___healthy     0.9958    1.0000    0.9979       239
+
+                                          accuracy                         0.9950      8146
+                                         macro avg     0.9910    0.9912    0.9908      8146
+                                      weighted avg     0.9953    0.9950    0.9950      8146

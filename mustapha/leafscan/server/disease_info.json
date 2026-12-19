@@ -1,0 +1,179 @@
+{
+  "_note": "General guidance only. Check each entry against a reliable agricultural source before relying on it or citing it. Keys are lowercase keywords matched inside the disease name.",
+  "default": {
+    "description": "No description is available for this class yet.",
+    "advice": [
+      "Compare the leaf with a trusted plant disease guide.",
+      "Ask a local agricultural extension service to confirm the diagnosis."
+    ]
+  },
+  "diseases": {
+    "healthy": {
+      "description": "The leaf shows no signs of the diseases this model knows.",
+      "advice": [
+        "Keep watering at the base of the plant rather than over the leaves.",
+        "Check the plant again regularly, especially after wet weather."
+      ]
+    },
+    "applescab": {
+      "description": "A fungal disease that causes olive-green to dark, velvety spots on leaves and scabby marks on fruit.",
+      "advice": [
+        "Collect and destroy fallen leaves, where the fungus overwinters.",
+        "Prune to open the canopy so leaves dry faster.",
+        "Use a fungicide labelled for apple scab early in the season if the problem returns each year."
+      ]
+    },
+    "blackrot": {
+      "description": "A fungal disease that causes brown leaf spots with dark borders and rots the fruit.",
+      "advice": [
+        "Remove infected leaves, mummified fruit and dead wood.",
+        "Prune for good air movement through the plant.",
+        "Apply a labelled fungicide during the period when new growth is most at risk."
+      ]
+    },
+    "cedarapplerust": {
+      "description": "A fungal disease that causes bright orange-yellow spots on apple leaves. It needs nearby juniper or cedar trees to complete its life cycle.",
+      "advice": [
+        "Remove galls from nearby junipers where practical.",
+        "Choose resistant apple varieties for new plantings.",
+        "Use a labelled fungicide in spring if infection is heavy."
+      ]
+    },
+    "powderymildew": {
+      "description": "A fungal disease that covers leaves with a white, powdery coating and can distort new growth.",
+      "advice": [
+        "Remove the worst affected leaves and shoots.",
+        "Give plants more space and light to reduce humidity around the leaves.",
+        "Apply a labelled fungicide or sulphur product if it spreads."
+      ]
+    },
+    "cercospora": {
+      "description": "Gray leaf spot, a fungal disease of maize that causes long, narrow, grey to tan lesions between the leaf veins.",
+      "advice": [
+        "Rotate away from maize for at least one season.",
+        "Bury or remove crop residue, where the fungus survives.",
+        "Plant resistant hybrids and consider a labelled fungicide in high-risk fields."
+      ]
+    },
+    "commonrust": {
+      "description": "A fungal disease of maize that causes small, reddish-brown, raised pustules on both sides of the leaf.",
+      "advice": [
+        "Plant resistant hybrids.",
+        "Scout the crop early; young plants are affected most.",
+        "Apply a labelled fungicide if pustules appear widely before tasselling."
+      ]
+    },
+    "northernleafblight": {
+      "description": "A fungal disease of maize that causes long, cigar-shaped, grey-green to tan lesions on the leaves.",
+      "advice": [
+        "Rotate crops and manage maize residue.",
+        "Plant resistant hybrids.",
+        "Apply a labelled fungicide if lesions reach the upper leaves early."
+      ]
+    },
+    "esca": {
+      "description": "A trunk disease of grapevine, also called black measles, that causes striped discolouration between leaf veins and dark spots on berries.",
+      "advice": [
+        "Prune in dry weather and protect large pruning wounds.",
+        "Remove and destroy badly affected wood or whole vines.",
+        "There is no reliable cure once a vine is infected; focus on prevention."
+      ]
+    },
+    "isariopsis": {
+      "description": "A fungal leaf blight of grapevine that causes irregular brown spots, often with a yellow edge, and early leaf drop.",
+      "advice": [
+        "Remove fallen leaves at the end of the season.",
+        "Manage the canopy so leaves dry quickly.",
+        "Apply a labelled fungicide where the disease is a regular problem."
+      ]
+    },
+    "citrusgreening": {
+      "description": "Citrus greening, a bacterial disease spread by the citrus psyllid. Leaves show blotchy yellow mottling and fruit stays small and bitter.",
+      "advice": [
+        "Report suspected cases to the local plant health authority.",
+        "Control the psyllid insects that spread the disease.",
+        "Infected trees cannot be cured and are usually removed to protect others."
+      ]
+    },
+    "bacterialspot": {
+      "description": "A bacterial disease that causes small, dark, water-soaked spots on leaves and fruit, sometimes with yellow halos.",
+      "advice": [
+        "Avoid overhead watering and do not work among wet plants.",
+        "Remove badly affected leaves and plant debris.",
+        "Use disease-free seed or transplants; copper-based sprays can slow the spread."
+      ]
+    },
+    "earlyblight": {
+      "description": "A fungal disease that causes brown spots with concentric rings, usually starting on older, lower leaves.",
+      "advice": [
+        "Remove affected lower leaves and keep foliage off the soil.",
+        "Mulch and water at the base to stop soil splashing onto leaves.",
+        "Rotate crops and apply a labelled fungicide if it keeps spreading."
+      ]
+    },
+    "lateblight": {
+      "description": "A fast-spreading disease that causes large, dark, water-soaked patches on leaves, often with pale mould underneath in humid weather.",
+      "advice": [
+        "Remove and destroy affected plants or leaves promptly; do not compost them.",
+        "Avoid wetting the foliage and improve air movement.",
+        "Apply a labelled fungicide quickly, since the disease can destroy a crop within days."
+      ]
+    },
+    "leafscorch": {
+      "description": "A fungal disease of strawberry that causes many small purple spots, which merge until the leaf looks burnt.",
+      "advice": [
+        "Remove old and infected leaves after harvest.",
+        "Space plants for good air movement and avoid overhead watering.",
+        "Replant with resistant varieties if the bed is heavily affected."
+      ]
+    },
+    "leafmold": {
+      "description": "A fungal disease of tomato, common in humid greenhouses, that causes yellow patches on top of the leaf and olive-green mould underneath.",
+      "advice": [
+        "Lower humidity with ventilation and wider plant spacing.",
+        "Water in the morning at the base of the plant.",
+        "Remove affected leaves and use a labelled fungicide if needed."
+      ]
+    },
+    "septoria": {
+      "description": "A fungal disease that causes many small, round spots with dark edges and pale centres, starting on lower leaves.",
+      "advice": [
+        "Remove infected lower leaves and clear plant debris.",
+        "Mulch and avoid overhead watering.",
+        "Rotate crops and apply a labelled fungicide if it moves up the plant."
+      ]
+    },
+    "spidermite": {
+      "description": "Damage from tiny mites that feed under the leaf, causing fine yellow speckling, bronzing and sometimes webbing.",
+      "advice": [
+        "Spray the underside of leaves with water to knock mites off.",
+        "Avoid water stress; mites thrive on dry, dusty plants.",
+        "Use insecticidal soap or a labelled miticide for heavy infestations."
+      ]
+    },
+    "targetspot": {
+      "description": "A fungal disease of tomato that causes brown spots with ringed, target-like patterns on leaves and fruit.",
+      "advice": [
+        "Remove affected leaves and improve air movement.",
+        "Avoid overhead watering.",
+        "Apply a labelled fungicide if the spots keep spreading."
+      ]
+    },
+    "yellowleafcurl": {
+      "description": "A viral disease of tomato spread by whiteflies. Leaves curl upward, turn yellow and the plant is stunted.",
+      "advice": [
+        "Remove infected plants to protect healthy ones.",
+        "Control whiteflies with nets, sticky traps or labelled insecticides.",
+        "Plant resistant varieties; infected plants cannot be cured."
+      ]
+    },
+    "mosaicvirus": {
+      "description": "A viral disease that causes a light and dark green mottled pattern on leaves and can distort growth.",
+      "advice": [
+        "Remove and destroy infected plants.",
+        "Wash hands and tools after handling plants; the virus spreads by contact.",
+        "Use resistant varieties and certified seed."
+      ]
+    }
+  }
+}

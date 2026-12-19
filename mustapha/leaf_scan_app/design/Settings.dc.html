@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LeafScan Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F7A4D}a:hover{color:#165C39}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F3F6F1; color: #12261C; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 60px 20px 20px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 36px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em">Settings</h1>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DED6">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4E6157">Server</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="server-url" style="font-size: 15px; font-weight: 600">Server address</label>
+<input id="server-url" type="url" value="http://192.168.1.20:8000" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #B9C6BC; background: #F3F6F1; color: #12261C; font: 500 15px 'IBM Plex Mono', monospace">
+<span style="font-size: 13px; line-height: 1.4; color: #4E6157">The address of the computer running the LeafScan server, on the same Wi-Fi.</span>
+</div>
+<button type="button" style="height: 52px; border-radius: 14px; border: 1.5px solid #1F7A4D; background: transparent; color: #165C39; font: 600 16px 'IBM Plex Sans', system-ui, sans-serif">Test connection</button>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #E1EFE6; color: #165C39">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Connected</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">EfficientNet-B0 · mps</span>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; padding: 6px 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DED6">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px">
+<span id="lbl-heat" style="font-size: 16px">Show heatmap on results</span>
+<button type="button" role="switch" aria-checked="{{ heatChecked }}" aria-labelledby="lbl-heat" onClick="{{ toggleHeat }}" style="position: relative; width: 56px; height: 44px; border: none; background: transparent; padding: 0; flex-shrink: 0">
+<span style="position: absolute; left: 2px; top: 7px; width: 52px; height: 30px; border-radius: 999px; background: {{ heatTrack }}"></span>
+<span style="position: absolute; top: 10px; left: {{ heatKnob }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
+</button>
+</div>
+<div style="height: 1px; background: #E7ECE7"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px">
+<span id="lbl-save" style="font-size: 16px">Save scans to history</span>
+<button type="button" role="switch" aria-checked="{{ saveChecked }}" aria-labelledby="lbl-save" onClick="{{ toggleSave }}" style="position: relative; width: 56px; height: 44px; border: none; background: transparent; padding: 0; flex-shrink: 0">
+<span style="position: absolute; left: 2px; top: 7px; width: 52px; height: 30px; border-radius: 999px; background: {{ saveTrack }}"></span>
+<span style="position: absolute; top: 10px; left: {{ saveKnob }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
+</button>
+</div>
+</section>
+<button type="button" style="height: 52px; border-radius: 14px; border: 1.5px solid #B4530A; background: transparent; color: #8A3D06; font: 600 16px 'IBM Plex Sans', system-ui, sans-serif">Clear history</button>
+<p style="margin: auto 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: #4E6157">LeafScan · Deep Learning and Visual Intelligence course project</p>
+</main>
+<nav aria-label="Main" style="display: flex; padding: 8px 16px 22px; background: #FFFFFF; border-top: 1px solid #D5DED6">
+<a href="Main.dc.html" style="flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4E6157; font-size: 12px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<span>Scan</span>
+</a>
+<a href="History.dc.html" style="flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4E6157; font-size: 12px; font-weight: 500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+<span>History</span>
+</a>
+<a href="Settings.dc.html" aria-current="page" style="flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #1F7A4D; font-size: 12px; font-weight: 600">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const heat = s.heat !== false;
+const save = s.save !== false;
+return {
+heatChecked: heat ? 'true' : 'false',
+heatTrack: heat ? '#1F7A4D' : '#7C8C82',
+heatKnob: heat ? '27px' : '5px',
+toggleHeat: () => this.setState({ heat: !heat }),
+saveChecked: save ? 'true' : 'false',
+saveTrack: save ? '#1F7A4D' : '#7C8C82',
+saveKnob: save ? '27px' : '5px',
+toggleSave: () => this.setState({ save: !save })
+};
+}
+}
+</script>
+</body>
+</html>

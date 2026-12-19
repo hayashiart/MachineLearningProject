@@ -1,0 +1,11 @@
+{
+  "model": "efficientnet_b0",
+  "evaluated_on": "held-out test split",
+  "images": 8146,
+  "accuracy": 0.9949668548981095,
+  "macro_f1": 0.9907624219138169,
+  "parameters": 4056226,
+  "weights_mb": 16.5,
+  "inference_ms_per_image": 17.76,
+  "device": "mps"
+}

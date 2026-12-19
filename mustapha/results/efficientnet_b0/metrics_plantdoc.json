@@ -1,0 +1,11 @@
+{
+  "model": "efficientnet_b0",
+  "evaluated_on": "folder data/field/test",
+  "images": 236,
+  "accuracy": 0.3093220338983051,
+  "macro_f1": 0.22019162592791874,
+  "parameters": 4056226,
+  "weights_mb": 16.5,
+  "inference_ms_per_image": 19.72,
+  "device": "mps"
+}
