@@ -29,8 +29,21 @@ the PlantDoc validation split that selects the epoch. Write-up:
   ranks them the other way round). Synthetic backgrounds no longer help.
 - 10 of the 15 duplicated test images carry a different label in `train/`,
   so PlantDoc test labels are noisy.
-- `weights/best.pt` (handover) is unchanged. The Log 2 state is backed up
-  locally in `backup/2026-11-23_lab-only/` (`restore.sh`, not in git).
+- Weights of the Log 3 final model (added Dec 20, 2026):
+  `weights/mix_synth_28/best.pt` (MobileNetV3-Large, epoch 20, chosen on
+  PlantDoc val). `weights/best.pt` is still the lab-only Log 1 model
+  (25.0 % on 2,572 field images, 31.8 % on the 236 test images).
+- The Log 2 state is backed up locally in `backup/2026-11-23_lab-only/`
+  (`restore.sh`, not in git).
+
+Check the Log 3 final model without retraining (official PlantDoc test, 236 images):
+
+```bash
+cd untung/ml
+mkdir -p ../runs/check_log3 && cp ../weights/mix_synth_28/best.pt ../runs/check_log3/
+python evaluate_field.py --checkpoint ../runs/check_log3/best.pt --subset test --tta   # 65.25 % (154/236)
+python evaluate_field.py --checkpoint ../runs/check_log3/best.pt --subset test         # 63.98 % (151/236)
+```
 
 ```bash
 cd untung/ml
